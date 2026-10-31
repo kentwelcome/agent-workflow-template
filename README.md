@@ -22,7 +22,7 @@ See [architecture.md](architecture.md) for the current documentation structure a
 | Issues | [Issue guidelines](guidelines/issues.md) | Features, bug reports, acceptance criteria, and blockers |
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | Improvements based on evidence and lessons for future work |
 | Learning | [Project learning](LEARNING.md) | Reusable lessons and a record of every retrospective |
-| Agent teams | [Team adoption](guidelines/agent-teams.md) | Select and prepare Dev Lead or Spacedock without implicitly launching a team |
+| Agent teams | [Team adoption](guidelines/agent-teams.md) | Choose no team, Dev Lead, or Spacedock; opting in prepares a team without launching it |
 
 ## Working principles
 
@@ -37,6 +37,10 @@ See [architecture.md](architecture.md) for the current documentation structure a
 Projects can adapt these defaults. The documents do not enforce checks or approval steps. They prescribe no fixed reviewer count or coverage percentage.
 
 ## Agent team runbooks
+
+New to managing an agent team? Follow the [human user guide](docs/agent-team-guide.md), which walks through a task-list app example from setup to review and delivery. It is also available in [Traditional Chinese](docs/agent-team-guide.zh-TW.md).
+
+Agent teams are optional. Choose no team to use the project guidelines without adding team files or setup requirements.
 
 Choose [Dev Lead](teams/dev-lead/README.md) for our lead/worker/reviewer process with GitHub Projects or Linear procedures, or [Spacedock](teams/spacedock/README.md) for native workflow preparation. These are reusable instructions, not an installed orchestration engine. Target-host operation and provider integrations remain unverified until their authorized acceptance scenarios run.
 
@@ -53,7 +57,7 @@ Spacedock continuous execution and automated board integration remain future wor
 5. Get the maintainer's agreement on permissions and review requirements. Do not copy another project's permission to push, publish, or spend money.
 6. Create or update root `architecture.md` under the [architecture maintenance rules](guidelines/development.md#maintain-architecturemd). Link it from the project's README and `AGENTS.md`.
 7. Establish issue tracking under the [tracker setup rules](guidelines/issues.md#set-up-issue-tracking): ask which Linear project to use or whether to create a GitHub Project board. Preserve existing trackers and obtain authorization before remote creation.
-8. Select and prepare one team under the [team adoption guide](guidelines/agent-teams.md). Adapt only the selected team's files, repair relocated links, and record missing prerequisites. Do not launch the team or install tools as part of preparation.
+8. Choose no team, Dev Lead, or Spacedock under the [team adoption guide](guidelines/agent-teams.md). If you opt in, adapt only the selected team's files, repair relocated links, and record missing prerequisites. Otherwise, finish adoption without adding a team. Preparation does not launch teams or install tools.
 9. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
 
 The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to `architecture.md`, the selected issue tracker, the separate guidelines, and `LEARNING.md`. Keep the architecture summary brief and do not duplicate full policies.

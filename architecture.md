@@ -10,6 +10,7 @@ This repository is a documentation-only template for agents assisting with softw
 | --- | --- |
 | [README.md](README.md) and [README.zh-TW.md](README.zh-TW.md) | Equivalent English and Traditional Chinese introductions, indexes, and adoption instructions. This bilingual requirement belongs to the template, not to adopting projects. |
 | [AGENTS.md](AGENTS.md) | Repository-specific agent entry point, navigation, constraints, and verified tooling facts. It is not copied as an adopting project's instructions. |
+| [Human user guide](docs/agent-team-guide.md) and [Traditional Chinese version](docs/agent-team-guide.zh-TW.md) | Example-led setup and management walkthroughs for people. They explain the agent-facing policies without replacing them or adding an execution interface. |
 | [Guidelines](guidelines/development.md) | Separate English policy owners for planning, development, review, issues, retrospectives, and [team adoption](guidelines/agent-teams.md). |
 | [Dev Lead runbooks](teams/dev-lead/README.md) | Lead, worker, reviewer, and GitHub Projects/Linear procedures. They specify roles and recovery obligations; they do not implement a scheduler or lock. |
 | [Spacedock runbook](teams/spacedock/README.md) | Native workflow preparation and validation recipe. Spacedock supplies its own execution/state mechanisms when separately installed in a target environment. |
@@ -18,7 +19,7 @@ This repository is a documentation-only template for agents assisting with softw
 
 ## Adoption and execution flow
 
-A user request enters through the README or project instructions. The adopting agent reads repository evidence and shared policies, selects one team with the user, and prepares project-specific instructions, architecture, and tracker information. It verifies preparation and reports missing prerequisites. Execution is a separate authorized activity in the target project, not a process running in this template repository.
+A user request enters through the README or project instructions. The adopting agent reads repository evidence and shared policies, offers no team, Dev Lead, or Spacedock, and prepares project-specific instructions, architecture, and tracker information. No-team adoption adds no team files or binding. Opt-in adoption prepares only the selected team and reports missing prerequisites. Short user prompts rely on the detailed agent-facing instructions rather than repeating their checklists. Execution is a separate authorized activity in the target project, not a process running in this template repository.
 
 Both teams link to shared policy. Dev Lead uses its own role and provider procedures. Spacedock uses native stages, reports, and gates; it does not consume the Dev Lead execution record. No shared engine, universal launcher, or cross-team state schema is supplied.
 

@@ -22,7 +22,7 @@
 | Issues | [Issue guidelines](guidelines/issues.md) | 功能、bug reports、驗收條件與阻礙 |
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | 以證據支持改善，並整理供日後工作使用的經驗 |
 | Learning | [Project learning](LEARNING.md) | 可重用的經驗，以及每次 retrospective 的紀錄 |
-| Agent teams | [Team adoption](guidelines/agent-teams.md) | 選擇並準備 Dev Lead 或 Spacedock，不會因此自動啟動團隊 |
+| Agent teams | [Team adoption](guidelines/agent-teams.md) | 選擇不使用團隊、Dev Lead 或 Spacedock；選用團隊只會準備，不會啟動 |
 
 ## 工作原則
 
@@ -37,6 +37,10 @@
 各專案可以調整這些預設原則。文件本身不會強制執行檢查或關卡，也不規定固定的 review 參與人數或覆蓋率門檻。
 
 ## 智慧體團隊操作指引
+
+第一次管理智慧體團隊？請從[使用者操作指南](docs/agent-team-guide.zh-TW.md)開始，以待辦事項 app 為例，走過設定、review 到交付的流程。另有[英文版](docs/agent-team-guide.md)。
+
+智慧體團隊是選用功能。選擇不使用團隊，仍可採用專案準則，不會新增團隊檔案或設定要求。
 
 選擇 [Dev Lead](teams/dev-lead/README.md)，使用我們的 lead／worker／reviewer 流程與 GitHub Projects 或 Linear 操作程序；或選擇 [Spacedock](teams/spacedock/README.md)，準備原生 workflow。這些是可重用的指引，不是已安裝的 orchestration engine。目標 host 上的運作與 provider 整合，仍須執行經授權的驗收情境，才能視為已驗證。
 
@@ -53,7 +57,7 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 5. 與維護者確認權限邊界及 review 要求。不可沿用其他專案對 push、publish 或付費操作的授權。
 6. 依[架構維護規則](guidelines/development.md#maintain-architecturemd)，建立或更新專案根目錄的 `architecture.md`，並從專案 README 與 `AGENTS.md` 加入連結。
 7. 依[追蹤工具設定規則](guidelines/issues.md#set-up-issue-tracking)設定 issue 追蹤：詢問要使用哪個 Linear project，或是否建立 GitHub Project board。保留既有追蹤工具，建立遠端 board 前須取得授權。
-8. 依[團隊導入準則](guidelines/agent-teams.md)選擇並準備一種團隊。只調整選定團隊的檔案，修正搬移後的連結，並記錄缺少的前置條件。準備階段不啟動團隊，也不安裝工具。
+8. 依[團隊導入準則](guidelines/agent-teams.md)選擇不使用團隊、Dev Lead 或 Spacedock。若選用團隊，只調整選定團隊的檔案、修正搬移後的連結，並記錄缺少的前置條件；否則不新增團隊，直接完成導入。準備階段不啟動團隊，也不安裝工具。
 9. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。
 
 產生的 `AGENTS.md` 必須說明專案用途、架構、data flow、目錄、指令、code patterns、重要檔案、runtime 與 QA。以連結引用 `architecture.md`、選定的 issue 追蹤工具、各份準則與 `LEARNING.md`。架構摘要保持簡短，不要重複整份政策。

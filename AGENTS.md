@@ -15,6 +15,7 @@ The current structure and state boundaries are documented in [architecture.md](a
 - `guidelines/`: separate, English-only planning, development, review, issue, retrospective, and team-adoption guides for agents.
 - `LEARNING.md`: English-only project lessons and a record of each retrospective.
 - `teams/`: Dev Lead and Spacedock runbooks. These are instructions, not an execution engine or verified live integration.
+- `docs/`: human-facing guides. The agent-team guide has English and Traditional Chinese versions with equivalent examples and permission boundaries; keep the pair aligned when changing either. This does not require translations in adopting projects.
 
 The suggested work flow is request → scoped issue or plan → implementation → verification → review and finding disposition → authorized delivery → retrospective and reusable learning. These are human/agent responsibilities, not automated stages. Small changes need only a brief plan; do not create a workflow system merely to follow these guides.
 
@@ -27,6 +28,7 @@ Before planning work, read relevant entries in [LEARNING.md](LEARNING.md). Lesso
 - `guidelines/`: English-only guidance for agents. Filenames identify the activity.
 - `teams/`: team-specific runbooks and provider procedures; adopt only the selected team.
 - `research/`: design rationale and acceptance plans, not runtime configuration.
+- `docs/`: human-facing usage walkthroughs, separate from agent instructions.
 
 There are no application source, test, build, or script directories. Do not invent directories or describe code that does not exist.
 
@@ -61,6 +63,7 @@ Do not suggest `npm test`, `bun test`, or a build command as working here. When 
 - [LEARNING.md](LEARNING.md): English-only learning records, initially empty for a new project.
 - [Architecture](architecture.md): current documentation structure, state ownership, external dependencies, and limits.
 - [Agent teams](guidelines/agent-teams.md): team selection, project binding, prerequisites, and verification boundaries.
+- [Human user guide](docs/agent-team-guide.md) and [Traditional Chinese version](docs/agent-team-guide.zh-TW.md): example-led team setup, management, review, and delivery.
 
 ## Runtime/Tooling Preferences
 

@@ -4,10 +4,11 @@
 
 ## Scope and availability
 
-Use this guide when adopting a team into a project. It defines preparation, not a command that launches agents. The template supplies runbooks; the selected host and tools execute them. It has no scheduler, lock service, or permission enforcement engine.
+Team adoption is optional. Use this guide to offer no team, Dev Lead, or Spacedock during template adoption. It defines preparation, not a command that launches agents. The template supplies runbooks; the selected host and tools execute them. It has no scheduler, lock service, or permission enforcement engine.
 
 | Option | Procedure | Execution boundary |
 | --- | --- | --- |
+| No team | Adopt the shared project guidelines only | No new team files, team binding, installation, or launch. Architecture maintenance and issue-tracker setup still apply. |
 | Dev Lead | [Lead](../teams/dev-lead/README.md), [worker](../teams/dev-lead/worker.md), and [reviewer](../teams/dev-lead/reviewer.md) | One explicitly launched lead, one implementation worker at a time, and independent review. Continuous issue processing is confined to an authorized run. |
 | Spacedock | [Native adoption](../teams/spacedock/README.md) | Prepare the project's native workflow using the installed version's supported mechanisms. Our continuous-execution and automated board integration remain future work. |
 
@@ -16,8 +17,8 @@ These runbooks are authored procedures, not evidence that a particular host or p
 ## Select and prepare
 
 1. Read the target's existing instructions, architecture, commands, learning records, tracker, and workflow within authorized access. Preserve them. Follow the [planning guide](planning.md) for unresolved requirements and dependencies.
-2. If no team was selected, explain the two options above and ask once. Do not activate both against the same issues. Switching a team with active work requires an explicit migration decision and reconciliation of that work first.
-3. Follow the [architecture maintenance rule](development.md#maintain-architecturemd) and [issue-tracking setup rule](issues.md#set-up-issue-tracking). Choosing a tracker applies to either team; it does not enable automated Spacedock board integration. A request limited to local preparation must stop before remote creation, even if tracker setup remains incomplete.
+2. If the user has not made a choice, briefly offer **no team**, **Dev Lead**, or **Spacedock** and ask once. An explicit “no team” is a complete choice, not a missing prerequisite. Do not activate both teams against the same issues. Preserve an existing team/workflow; declining a new team does not authorize removing or stopping it. Switching active work requires an explicit migration decision and reconciliation first.
+3. Follow the [architecture maintenance rule](development.md#maintain-architecturemd) and [issue-tracking setup rule](issues.md#set-up-issue-tracking), including when no team is chosen. If the user chooses no team, record that choice briefly, omit new team files and bindings, and finish ordinary template adoption without team capability checks. Remove inapplicable team-file links from adopted shared instructions. The remaining steps apply only when a team is chosen. Tracker setup does not enable automated Spacedock board integration; local preparation must stop before unauthorized remote creation.
 4. Copy or adapt only the selected team's runbooks into the project's existing documentation structure. Preserve separate shared guidelines. Repair relative links after relocation; remove template-only research references and links to unselected team files from the adopted instructions rather than copying unrelated files to satisfy them. Do not copy this template's project facts, research history, local configuration, credentials, or other projects' learning records. Keep the target README language.
 5. Produce the project binding below. Link the selected runbook and binding from the target's `AGENTS.md`; do not replace existing instructions with a second competing entry point. Verify required host capabilities using documented, authorized operations. Do not infer that an available tool is authorized to act.
 6. Apply the selected team's preparation checks. Dev Lead needs proven ownership, worker lifecycle, durable records, and a provider mapping before dispatch. Spacedock needs its preparation-only boundary before invoking any commissioning path. Missing prerequisites block dependent steps, not unrelated documentation work.
@@ -25,7 +26,7 @@ These runbooks are authored procedures, not evidence that a particular host or p
 
 ## Project binding
 
-Use ordinary project instructions, not a new manifest or a file that pretends to be executable configuration. Reuse the project's existing documentation location. Each value must be observed, selected by the maintainer, or explicitly unresolved; examples are not defaults.
+For an opted-in team, use ordinary project instructions, not a new manifest or a file that pretends to be executable configuration. Reuse the project's existing documentation location. Each value must be observed, selected by the maintainer, or explicitly unresolved; examples are not defaults.
 
 | Required information | What to record |
 | --- | --- |
@@ -43,18 +44,15 @@ Add the selected team's specific fields from its runbook. Dev Lead uses its prov
 An illustrative preparation request, not an installed command:
 
 ```text
-Adapt this template to this project using the Dev Lead team.
-Preserve existing instructions, workflows, learning records, and README language.
-Inspect only the project and tracker access already authorized.
-Prepare the project binding and report unresolved prerequisites.
-Do not install tools, start workers, change remote state, or perform Git delivery actions.
+Adapt this template to the current project.
+Ask whether I want no team, Dev Lead, or Spacedock.
 ```
 
-Replace the team name with Spacedock to select that path. If a requested effect conflicts with the preparation boundary, report it before acting; selecting a team does not resolve the conflict.
+The user may name their choice in the initial request instead. Do not make users repeat the setup checklist: read project evidence, apply these rules, and ask only for unresolved choices or permissions. For a selected team, short management requests inherit its project binding and runbook; before execution, present the concrete scope, costs, limits, and effects that need approval. A short prompt does not waive prerequisites or grant unmentioned actions. If a requested effect conflicts with preparation boundaries, report it before acting.
 
 ## Verify preparation and execution separately
 
-Preparation checks apply to both an existing project and an empty project. Confirm that only the selected team is bound, policies and README language survive, links resolve in their adopted locations, architecture describes facts separately from plans, and missing capabilities are reported rather than simulated. An empty or non-Git project must not trigger implicit installation, initialization, staging, or commit.
+Preparation checks apply to both an existing project and an empty project. Exercise no-team and both opt-in choices: no-team adoption adds no team files/binding or team execution prerequisite; opt-in binds only the selected team. Confirm policies and README language survive, links resolve in their adopted locations, architecture describes facts separately from plans, and missing capabilities are reported rather than simulated. An empty or non-Git project must not trigger implicit installation, initialization, staging, or commit.
 
 Before a live pilot, obtain a concrete authorization naming the scratch project and tracker, host/version, permitted operations, resources, trial count, expected cost and cap, finite retry/time limits, expiry, and control actors. Read-only tracker discovery and local document work do not authorize a paid or externally mutating pilot.
 

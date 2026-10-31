@@ -6,14 +6,14 @@ Date: 2026-10-31
 
 ## Review summary
 
-Provide two selectable team implementations during template adoption:
+Offer optional agent-team adoption: no team, or one of two team implementations:
 
 - **Dev Lead:** our own lead, worker, and independent reviewer process. Its planned scope includes continuous issue execution and GitHub Projects or Linear monitoring and control.
 - **Spacedock:** a project-specific workflow built with native Spacedock stages, workers, review, feedback, and gates. Continuous execution and board integration are reserved for future work in this option.
 
 Both use the same project development policies. They do not share an execution engine, state schema, or control interface. The template now provides team runbooks; it does not provide a running team or evidence of operational support.
 
-Recommended initial design: natural-language adoption, one selected team per project, and project-specific instructions linked from `AGENTS.md`. For Dev Lead, start with one explicitly launched lead and one implementation worker at a time; build GitHub Projects support before Linear, without removing Linear from delivery scope. For Spacedock, use its native commissioning and validation path.
+Current design: natural-language adoption, no team unless the user opts in, and at most one selected team per project with project-specific instructions linked from `AGENTS.md`. Keep user prompts short; agents apply the detailed runbooks and surface unresolved decisions and permissions. For Dev Lead, start with one explicitly launched lead and one implementation worker at a time; build GitHub Projects support before Linear, without removing Linear from delivery scope. For Spacedock, establish a preparation-only native authoring and validation path for the selected installation before use.
 
 The maintainer authorized implementing the reusable assets described here. That instruction does not authorize installation, board writes, model spending for live pilots, workflow execution, commits, pushes, PR creation, or merges. Those need the applicable separate instruction.
 
@@ -87,9 +87,9 @@ Selecting Spacedock uses the same preparation boundary but follows native commis
 Adoption sequence:
 
 1. Inspect project instructions, architecture, commands, verification, existing workflow, and available agent tools.
-2. Select Dev Lead or Spacedock. Record that selection; do not activate both.
+2. Ask whether to add no team, Dev Lead, or Spacedock unless already specified. Record the choice; do not activate both. No team is a valid completed choice, not a setup blocker.
 3. Preserve existing guides and learning records. Generate project-specific `AGENTS.md` content and links, create or update root `architecture.md` under the [architecture maintenance rules](../guidelines/development.md#maintain-architecturemd), and establish the issue-tracker choice under the shared setup rules. Do not copy this template's repository facts or perform unauthorized remote creation.
-4. Produce only the selected team's project binding. Reuse existing documentation locations rather than imposing a new project layout.
+4. If a team is selected, produce only its project binding. With no team, omit new team files, bindings, and team capability checks while preserving existing workflows. Reuse existing documentation locations rather than imposing a new project layout.
 5. Validate prerequisites and documented commands using safe, authorized checks. Report unavailable capabilities explicitly.
 6. Present setup results and the entry/resume instructions. Do not launch execution as a side effect of adoption.
 
@@ -240,7 +240,7 @@ These are planned checks, not results observed during design.
 
 | Requirement | Scenario and expected evidence | Work owner |
 | --- | --- | --- |
-| Select either team at adoption | Each selection produces only its applicable bindings and real instructions; missing prerequisites are explicit. | Shared adoption + selected team |
+| Optional team adoption | No-team selection completes ordinary adoption without new team files, bindings, or team capability checks. Either opt-in choice produces only its applicable binding and instructions, with missing prerequisites explicit. Existing workflows remain intact. | Shared adoption + selected team |
 | Preserve target project | Existing instructions, learning, and README language survive; no credentials or private source details are copied. | Shared adoption |
 | Our own Dev Lead process | Lead briefs worker, obtains independent review, and advances from recorded evidence without requiring another total solution. | Dev Lead core |
 | Continuous independent work | One blocked issue, its dependent, and another ready issue: independent issue progresses; blocked/dependent work does not. Newly admitted work stays within run scope. | Core + both board providers |
@@ -280,7 +280,7 @@ The template implementation adds the seven instructional assets listed above, ro
 
 | Work unit | Instructional deliverable | Remaining acceptance |
 | --- | --- | --- |
-| Shared adoption | Team selection, project binding, preservation rules, and setup report | Exercise adoption into existing and empty projects; document checks alone do not prove agent behavior. |
+| Shared adoption | Optional team selection, project binding when selected, preservation rules, and setup report | Exercise no-team and both opt-in choices in existing and empty projects; document checks alone do not prove agent behavior. |
 | Dev Lead core | Lead, worker, and independent reviewer runbooks, records, and recovery procedure | Choose a host and prove exclusive ownership, delegation, rework, blocked work, successor resume, and changed-requirement handling. |
 | GitHub Projects | Provider mapping and operation/reconciliation procedure | Authorized scratch-board checks for dependencies, progress, controls, concurrent changes, and uncertain effects. |
 | Linear | Provider mapping and operation/reconciliation procedure | The same live acceptance boundaries on an authorized Linear project; GitHub success cannot stand in for Linear evidence. |
