@@ -1,1 +1,74 @@
-# agent-workflow-template
+# Agent Workflow Template
+
+[English](README.md) | [繁體中文](README.zh-TW.md)
+
+Guidelines for agents that assist with software development.
+
+## Purpose and current scope
+
+This repository provides working agreements for new projects. It includes [Repository Guidelines](AGENTS.md) and separate, English-only guides for agents. Only the README has a Traditional Chinese translation.
+
+The template contains documentation, with no application code or workflow engine. Reading the guides requires no runtime, package manager, or agent platform. It has no build process, test suite, or CI pipeline.
+
+## Guideline documents
+
+| Activity | Guide | Use it for |
+| --- | --- | --- |
+| Development | [Development guidelines](guidelines/development.md) | Scope, architecture, code patterns, QA, permissions, and handoff |
+| Review | [Review guidelines](guidelines/review.md) | Independent review, specific findings, and how to resolve them |
+| Issues | [Issue guidelines](guidelines/issues.md) | Features, bug reports, acceptance criteria, and blockers |
+| Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | Improvements based on evidence and lessons for future work |
+| Learning | [Project learning](LEARNING.md) | Reusable lessons and a record of every retrospective |
+
+## Working principles
+
+- Define an outcome that you can observe. Make the smallest change that delivers the full outcome.
+- Describe module boundaries, data flow, dependencies, and state ownership.
+- Verify the changed behavior. Report the evidence and its limits.
+- Separate defects that block delivery from optional suggestions. Record how you resolve each finding.
+- Keep paid or model-based checks optional. Keep them separate from routine CI checks that produce repeatable results.
+- Get approval for each delivery step and external action. Review approval does not grant permission to publish.
+- Use retrospective evidence to write specific lessons. State the conditions in which each lesson applies.
+
+Projects can adapt these defaults. The documents do not enforce checks or approval steps. They prescribe no fixed reviewer count or coverage percentage.
+
+## Adopt in a new project
+
+1. Inspect the target project and read the context supplied by the user. Read existing instructions, product documentation, source files, manifests, and scripts. Separate implemented behavior from planned work.
+2. Generate a project-specific `AGENTS.md` in English. Do not copy this template's `AGENTS.md` or treat its repository facts as defaults. If the target already has one, update it without discarding existing instructions. Base its content on the target project and the user's requirements.
+3. Copy or merge `guidelines/` and `LEARNING.md` without overwriting existing policies or learning records. Do not copy `.git`, local configuration, private evidence, or credentials. For a new project, start with empty learning sections instead of importing another project's history.
+4. Add guide links to the project README. Preserve its product documentation. Adapt the policies to the project. Record policy changes in the guide that owns each topic.
+
+   The two README versions introduce this template only. Do not copy them into the target project or create a translated README as part of adoption. Keep the target project's existing README language. For a new README, use the project's chosen language.
+5. Get the maintainer's agreement on permissions and review requirements. Do not copy another project's permission to push, publish, or spend money.
+6. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
+
+The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to the separate guidelines and `LEARNING.md`. Do not duplicate their full policies.
+
+For an empty project, use the supplied context and identify decisions that remain open. Do not invent source directories, tooling, or commands. Ask about missing decisions that block setup. If repository evidence conflicts with the supplied context, report the conflict before choosing either.
+
+Keep the separate, English-only guideline files for agents. `AGENTS.md` is the entry point, not a replacement for the guides. Every retrospective must update the English-only `LEARNING.md` under the [retrospective guidelines](guidelines/retrospectives.md).
+
+An example adoption request:
+
+```text
+Adapt this template to the target project using its files and my supplied context.
+Generate project-specific AGENTS.md content. Do not copy the template's AGENTS.md.
+Preserve existing project instructions and distinguish current facts from plans.
+Keep the separate English guides and LEARNING.md.
+Preserve the target README language; do not add a translation.
+Verify the documented commands and links. Report unresolved decisions and verification gaps.
+Do not commit, push, publish, or perform other unauthorized external actions.
+```
+
+If the agent tool does not load `AGENTS.md` automatically, tell it to read the file. Markdown files do not install tool integrations or enforce a workflow.
+
+## Maintain the template
+
+Keep each policy in one English guide. This template's README has a Chinese translation. Update these two README versions together so that their meaning stays the same. This requirement does not apply to projects that adopt the template. Preserve filenames, examples, permissions, and the strength of each requirement. Ask the maintainer to resolve differences in meaning.
+
+Neither README language takes priority over the other.
+
+For this repository, verify the document display, links, consistency, examples, and claims about tools. Verify that examples contain no private information.
+
+The repository has no build, test, or lint command. Document checks do not establish whether agents obey the instructions. That requires a separate evaluation of agent behavior.
