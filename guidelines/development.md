@@ -19,6 +19,14 @@
 - Use the project's naming, formatting, and error conventions. Prefer local state and explicit dependencies to hidden mutable globals. Avoid unnecessary allocation and copying on performance-sensitive paths.
 - When changing a contract, migrate all affected callers. After migration, remove obsolete code. Add a compatibility layer only for a documented compatibility requirement.
 
+### Maintain architecture.md
+
+- Create or update `architecture.md` at the project root during project creation or template adoption. Keep it as the current architecture overview, based on repository evidence, not an unimplemented design.
+- Describe the system's purpose, entry points, major components and boundaries, data flow, external dependencies, and state ownership. Link to relevant code and detailed design documents. For an empty project, state what exists and label proposed architecture and unresolved decisions separately.
+- Preserve existing architecture documentation. Reuse its verified content or link to detailed sections from `architecture.md`; do not create competing overviews or discard project decisions.
+- The agent making an architecture-affecting change must update `architecture.md` in the same change, before declaring the work complete. This includes changes to components, interfaces, data flow, dependencies, state ownership, or deployment structure. Remove obsolete descriptions and check affected diagrams and links against the implementation.
+- Before delivery, check whether the change affects the architecture overview. If it does not, leave the file unchanged; do not add a ceremonial update. Link to `architecture.md` from the project's README and `AGENTS.md`, keeping their architecture summaries short.
+
 ## Instructions and documentation
 
 Treat agent instructions as behavior. Name the actor, scope, prerequisites, allowed effects, required output, and stop conditions. Put prerequisites before actions. Link to shared rules instead of copying them into several files.

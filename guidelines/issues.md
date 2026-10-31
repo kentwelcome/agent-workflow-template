@@ -10,6 +10,17 @@ Use the project's existing tracker or planning files. Do not create a second boa
 
 Use the [planning guidelines](planning.md) to divide requirements into work units and connect them to verification. Keep this issue as the source for its requirements and acceptance criteria.
 
+## Set up issue tracking
+
+During project creation, the agent must ask the user which Linear project to use for issue tracking or whether to create a GitHub Project board. If the user already supplied an explicit choice, use it without asking again. During adoption into an existing project, inspect its tracker first and confirm whether to keep it; do not create a duplicate board or migrate issues without authorization.
+
+- **Linear:** identify the selected existing project by its URL or ID and verify the workspace and applicable team. If the user has not named a project, use available authorized access to identify candidates and ask which one to connect. Do not choose by name alone when ambiguous or create a Linear project implicitly.
+- **GitHub Projects:** confirm the destination owner, board name, repository association, visibility, and authorization to create it. Reuse an existing board if the user selects one. After authorized creation, verify the board exists and record its URL or ID.
+- Record the chosen tracker and project/board link in the target project's `AGENTS.md` or linked project instructions so later agents use the same issue destination. Keep credentials out of these files.
+- If access, a choice, or creation permission is missing, report the unresolved setup and next action. Do not claim the tracker is integrated. Continue only setup work that does not depend on it.
+
+This is project-level issue-tracking setup, independent of the selected agent team. It does not enable automated board monitoring, synchronization, continuous execution, or delivery permissions.
+
 ## Feature or improvement
 
 ```text

@@ -42,9 +42,11 @@
 
    兩種語言的 README 只用來介紹此 template。導入時不要將它們複製到目標專案，也不要因此新增 README 翻譯。保留目標專案既有的 README 語言；若需建立 README，使用該專案選定的語言。
 5. 與維護者確認權限邊界及 review 要求。不可沿用其他專案對 push、publish 或付費操作的授權。
-6. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。
+6. 依[架構維護規則](guidelines/development.md#maintain-architecturemd)，建立或更新專案根目錄的 `architecture.md`，並從專案 README 與 `AGENTS.md` 加入連結。
+7. 依[追蹤工具設定規則](guidelines/issues.md#set-up-issue-tracking)設定 issue 追蹤：詢問要使用哪個 Linear project，或是否建立 GitHub Project board。保留既有追蹤工具，建立遠端 board 前須取得授權。
+8. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。
 
-產生的 `AGENTS.md` 必須說明專案用途、架構、data flow、目錄、指令、code patterns、重要檔案、runtime 與 QA。以連結引用各份準則與 `LEARNING.md`，不要重複整份政策。
+產生的 `AGENTS.md` 必須說明專案用途、架構、data flow、目錄、指令、code patterns、重要檔案、runtime 與 QA。以連結引用 `architecture.md`、選定的 issue 追蹤工具、各份準則與 `LEARNING.md`。架構摘要保持簡短，不要重複整份政策。
 
 若專案仍是空的，依使用者提供的背景撰寫，並指出尚未決定的事項。不要編造原始碼目錄、工具或指令。若未決事項會阻礙專案設定，應向使用者詢問。若 repo 證據與使用者提供的背景不一致，應先說明衝突，再依專案的決策與授權規則處理。
 

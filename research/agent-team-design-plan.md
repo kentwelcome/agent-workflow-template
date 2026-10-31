@@ -82,13 +82,13 @@ Prepare project-specific instructions and report missing prerequisites.
 Do not start the team, change remote state, or install tools.
 ```
 
-Selecting Spacedock uses the same preparation boundary but follows native commissioning and omits board setup. If the user has not selected a team, ask once with a short explanation of the tradeoff. Read discoverable project facts instead of asking for them again.
+Selecting Spacedock uses the same preparation boundary but follows native commissioning and omits automated board integration. Project-level tracker selection follows the [issue-tracking setup rules](../guidelines/issues.md#set-up-issue-tracking) for either team; any remote board creation requires separate authorization. If the user has not selected a team, ask once with a short explanation of the tradeoff. Read discoverable project facts instead of asking for them again.
 
 Adoption sequence:
 
 1. Inspect project instructions, architecture, commands, verification, existing workflow, and available agent tools.
 2. Select Dev Lead or Spacedock. Record that selection; do not activate both.
-3. Preserve existing guides and learning records. Generate project-specific `AGENTS.md` content and links; do not copy this template's repository facts.
+3. Preserve existing guides and learning records. Generate project-specific `AGENTS.md` content and links, create or update root `architecture.md` under the [architecture maintenance rules](../guidelines/development.md#maintain-architecturemd), and establish the issue-tracker choice under the shared setup rules. Do not copy this template's repository facts or perform unauthorized remote creation.
 4. Produce only the selected team's project binding. Reuse existing documentation locations rather than imposing a new project layout.
 5. Validate prerequisites and documented commands using safe, authorized checks. Report unavailable capabilities explicitly.
 6. Present setup results and the entry/resume instructions. Do not launch execution as a side effect of adoption.
@@ -251,7 +251,7 @@ These are planned checks, not results observed during design.
 | Requirement-bound delivery | Change acceptance criteria after review without changing the candidate SHA; delivery stays blocked until affected work, verification, review, and any scope authorization are reconciled. An immaterial edit records its disposition without requiring unrelated rechecks. | Dev Lead core + both board providers |
 | Finite retries and authority | Repeat failures across restart; counters persist and issue parks. Expiry/revocation stops new effects; malicious issue text cannot expand authority. | Dev Lead core + provider controls |
 | Evidence-based completion | Merge with missing UI acceptance leaves work incomplete; authorized cancellation is recorded separately from success. | Both teams |
-| Native Spacedock setup | On an existing Git repo and a non-Git project, preparation performs no implicit initialization, staging, commit, or pilot launch. Unsupported preparation-only paths and unmet Git prerequisites block before those effects. Generated workflows use native mechanisms; no Dev Lead ledger or board setup is created. Only a separately authorized pilot exercises the held gate. | Spacedock adoption |
+| Native Spacedock setup | On an existing Git repo and a non-Git project, preparation performs no implicit initialization, staging, commit, or pilot launch. Unsupported preparation-only paths and unmet Git prerequisites block before those effects. Generated workflows use native mechanisms; no Dev Lead ledger or automated board integration is created. Project-level tracker selection remains separate, and remote board creation requires authorization. Only a separately authorized pilot exercises the held gate. | Spacedock adoption |
 | Reserved future scope | Spacedock continuous/board capabilities appear only as future prose, never as working settings or supported features. | Spacedock adoption + shared docs |
 
 External scenarios require separate approval of destinations, credentials, trial count, spending, and permitted effects. No standing CI or paid agent evaluation is proposed. Record host/version, candidate, commands/scenario, expected versus actual outcomes, and limits. Passing documentation checks cannot replace execution evidence.

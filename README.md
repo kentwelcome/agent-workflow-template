@@ -42,9 +42,11 @@ Projects can adapt these defaults. The documents do not enforce checks or approv
 
    The two README versions introduce this template only. Do not copy them into the target project or create a translated README as part of adoption. Keep the target project's existing README language. For a new README, use the project's chosen language.
 5. Get the maintainer's agreement on permissions and review requirements. Do not copy another project's permission to push, publish, or spend money.
-6. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
+6. Create or update root `architecture.md` under the [architecture maintenance rules](guidelines/development.md#maintain-architecturemd). Link it from the project's README and `AGENTS.md`.
+7. Establish issue tracking under the [tracker setup rules](guidelines/issues.md#set-up-issue-tracking): ask which Linear project to use or whether to create a GitHub Project board. Preserve existing trackers and obtain authorization before remote creation.
+8. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
 
-The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to the separate guidelines and `LEARNING.md`. Do not duplicate their full policies.
+The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to `architecture.md`, the selected issue tracker, the separate guidelines, and `LEARNING.md`. Keep the architecture summary brief and do not duplicate full policies.
 
 For an empty project, use the supplied context and identify decisions that remain open. Do not invent source directories, tooling, or commands. Ask about missing decisions that block setup. If repository evidence conflicts with the supplied context, report the conflict before choosing either. Follow the project's decision and authorization rules when resolving it.
 
