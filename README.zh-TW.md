@@ -2,69 +2,70 @@
 
 [English](README.md) | 繁體中文
 
-供代理使用的 AI 輔助軟體開發準則。
+供智慧體使用的 AI 輔助軟體開發準則。
 
 ## 用途與目前範圍
 
-這個範本提供新專案可採用的協作準則，包含 [Repository Guidelines](AGENTS.md)，以及供代理使用的獨立英文準則。只有 README 提供繁體中文翻譯。
+這個 template 提供新專案可採用的協作準則，包含 [Repository Guidelines](AGENTS.md)，以及分別成篇、供智慧體使用的準則。
 
-範本只有文件，沒有應用程式程式碼或工作流程引擎。閱讀這些文件不需要執行環境、套件管理器或代理平台。儲存庫也未設定建置流程、測試套件或 CI 管線。
+這個 template 只包含文件，不含應用程式碼或 workflow engine。閱讀這些文件不需要 runtime、package manager 或智慧體平台。這個 repo 也未設定 build process、Test suite 或 CI pipeline。
 
 ## 準則文件
 
-| 活動 | 準則（英文） | 適用範圍 |
+| 工作類型 | Guide | 適用範圍 |
 | --- | --- | --- |
-| 開發 | [Development guidelines](guidelines/development.md) | 範圍、架構、程式模式、品質保證、權限與交接 |
-| 審查 | [Review guidelines](guidelines/review.md) | 獨立審查、具體發現與處理方式 |
-| 議題 | [Issue guidelines](guidelines/issues.md) | 功能、錯誤回報、驗收條件與阻礙 |
-| 回顧 | [Retrospective guidelines](guidelines/retrospectives.md) | 以證據支持改善，並整理供日後工作使用的經驗 |
-| 經驗 | [Project learning](LEARNING.md) | 可重用的經驗，以及每次回顧的紀錄 |
+| Planning | [Planning guidelines](guidelines/planning.md) | 任務拆解、dependencies、需求涵蓋範圍與驗證計畫 |
+| Development | [Development guidelines](guidelines/development.md) | 範圍、架構、code patterns、QA、權限與 handoff |
+| Review | [Review guidelines](guidelines/review.md) | independent review、具體 findings 與處理方式 |
+| Issues | [Issue guidelines](guidelines/issues.md) | 功能、bug reports、驗收條件與阻礙 |
+| Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | 以證據支持改善，並整理供日後工作使用的經驗 |
+| Learning | [Project learning](LEARNING.md) | 可重用的經驗，以及每次 retrospective 的紀錄 |
 
 ## 工作原則
 
 - 定義可觀察的成果，實作能完整解決問題的最小變更。
-- 明確說明模組邊界、資料流、相依項與狀態歸屬。
-- 驗證改動的行為，回報證據能支持與不能支持的結論。
+- 明確說明模組邊界、data flow、dependencies 與 state ownership。
+- 驗證改動的行為，回報驗證證據及其限制。
 - 區分阻擋交付的缺陷與非必要的建議，逐項記錄處理結果。
 - 付費或使用模型的檢查由專案主動選用，與日常可重現的 CI 檢查分開。
-- 交付及對外操作須逐項取得授權；審查通過不等於可以公開發布。
-- 根據回顧證據整理少量、具體可行的經驗，並說明適用情境。
+- 每個交付步驟及每項對外操作都須取得授權；review 通過不等於可以 publish。
+- 根據 retrospective 證據整理具體的經驗，並說明適用情境。
 
-各專案可以調整這些預設原則。文件本身不會強制執行檢查或關卡，也不規定固定的審查人數或覆蓋率門檻。
+各專案可以調整這些預設原則。文件本身不會強制執行檢查或關卡，也不規定固定的 review 參與人數或覆蓋率門檻。
 
 ## 導入新專案
 
-1. 檢查目標專案，並閱讀使用者提供的背景與需求。查閱既有指引、產品文件、原始碼、套件設定與腳本，區分已實作的行為與規劃中的工作。
-2. 以英文產生目標專案專屬的 `AGENTS.md`。不要複製此範本的 `AGENTS.md`，也不要將其中的儲存庫事實當成預設值。若目標專案已有該檔案，應保留既有指引並更新內容，以目標專案與使用者需求為依據。
-3. 複製或整合 `guidelines/` 與 `LEARNING.md`，不可覆寫既有政策或經驗紀錄。不要複製 `.git`、本機設定、私人證據或憑證。新專案的經驗區段應從空白開始，不要匯入其他專案的歷史紀錄。
-4. 在專案自己的 README 加入準則連結，保留既有產品文件。依專案需求保留或調整政策；若有實質差異，應記錄在對應的準則中。
+1. 檢查目標專案，並閱讀使用者提供的背景與需求。查閱既有指引、產品文件、原始碼、manifests 與 scripts，區分已實作的行為與規劃中的工作。
+2. 以英文產生目標專案專屬的 `AGENTS.md`。不要複製此 template 的 `AGENTS.md`；其中描述的是這個 repo 的實際情況，不是目標專案的預設值。若目標專案已有該檔案，應保留既有指引，依目標專案與使用者需求更新內容。
+3. 複製或整合 `guidelines/` 與 `LEARNING.md`，不可覆寫既有政策或經驗紀錄。不要複製 `.git`、本機設定、私人證據或 credentials。新專案的經驗區段應從空白開始，不要匯入其他專案的歷史紀錄。
+4. 在專案自己的 README 加入準則連結，保留既有產品文件。依專案需求保留或調整政策，並在對應的準則中記錄政策變更。
 
-   兩種語言的 README 只用來介紹此範本。導入時不要將它們複製到目標專案，也不要因此新增 README 翻譯。保留目標專案既有的 README 語言；若需建立 README，使用該專案選定的語言。
-5. 與維護者確認權限邊界及審查要求。不可沿用其他專案對推送、公開發布或付費的長期授權。
+   兩種語言的 README 只用來介紹此 template。導入時不要將它們複製到目標專案，也不要因此新增 README 翻譯。保留目標專案既有的 README 語言；若需建立 README，使用該專案選定的語言。
+5. 與維護者確認權限邊界及 review 要求。不可沿用其他專案對 push、publish 或付費操作的授權。
 6. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。
 
-產生的 `AGENTS.md` 必須說明專案用途、架構、資料流、目錄、指令、程式模式、重要檔案、執行環境與品質保證。以連結引用各份準則與 `LEARNING.md`，不要重複整份政策。
+產生的 `AGENTS.md` 必須說明專案用途、架構、data flow、目錄、指令、code patterns、重要檔案、runtime 與 QA。以連結引用各份準則與 `LEARNING.md`，不要重複整份政策。
 
-若專案仍是空的，依使用者提供的背景撰寫，並指出尚未決定的事項。不要編造原始碼目錄、工具或指令。缺少的決策若會阻礙設定，應向使用者詢問。若儲存庫證據與使用者提供的背景不一致，先說明衝突，不要自行選擇其中一方。
+若專案仍是空的，依使用者提供的背景撰寫，並指出尚未決定的事項。不要編造原始碼目錄、工具或指令。若未決事項會阻礙專案設定，應向使用者詢問。若 repo 證據與使用者提供的背景不一致，應先說明衝突，再依專案的決策與授權規則處理。
 
-保留供代理使用的各份獨立英文準則。`AGENTS.md` 是閱讀入口，不取代其他準則。每次回顧都必須依[回顧準則](guidelines/retrospectives.md)更新僅提供英文的 `LEARNING.md`。
+保留分別成篇、供智慧體使用的英文準則。`AGENTS.md` 是閱讀入口，不取代其他準則。每次 retrospective 都必須依 [retrospective 準則](guidelines/retrospectives.md)更新 `LEARNING.md`，並以英文撰寫。
 
 導入要求範例：
 
 ```text
-依目標專案的檔案與我提供的背景，導入此範本。
-產生專案專屬的 AGENTS.md，不要複製範本的 AGENTS.md。
+依目標專案的檔案與我提供的背景，導入此 template。
+產生專案專屬的 AGENTS.md，不要複製 template 的 AGENTS.md。
 保留既有專案指引，區分目前事實與未來計畫。
 保留各份獨立英文準則與 LEARNING.md。
 沿用目標專案的 README 語言，不要新增翻譯。
 驗證文件中的指令與連結，回報未決事項及驗證缺口。
-不要提交、推送、公開發布，或執行其他未授權的對外操作。
+不要 commit、push、publish，或執行其他未授權的對外操作。
 ```
 
-若代理工具不會自動載入 `AGENTS.md`，應明確要求它讀取。複製 Markdown 不會安裝工具整合，也不會強制執行工作流程。
+若智慧體工具不會自動載入 `AGENTS.md`，應明確要求它讀取。複製 Markdown 不會安裝工具整合，也不會強制執行 workflow。
 
-## 維護範本
+## 維護 template
 
-每項政策只保留一份英文準則。此範本的 README 提供中文翻譯，這兩個版本應一起更新，保持意思一致；採用範本的專案不需遵循這項雙語要求。檔名、範例、權限邊界與要求強度必須一致。兩種 README 語言沒有優先順序；若內容有實質差異，應由維護者決定如何調整。
+每項政策只保留一份英文準則。此 template 的 README 提供中文翻譯，這兩個版本應一起更新，保持意思一致；採用 template 的專案不需遵循這項雙語要求。檔名、範例、權限邊界與要求強度必須一致。兩種 README 語言沒有優先順序；若內容意思不同，應由維護者決定如何調整。
 
-這個儲存庫只有文件，品質檢查涵蓋呈現、連結、內容一致性、範例是否適合公開，以及工具相關敘述是否正確。目前沒有提供建置、測試或格式檢查指令。文件檢查通過不能證明代理會遵守規則，仍須另外評估代理的實際行為。
+這個 repo 只有文件，品質檢查涵蓋顯示效果、連結與內容一致性，也要檢查範例是否含有私人資訊，以及工具相關敘述是否正確。目前沒有提供 build、測試或 lint 指令。文件檢查通過不能證明智慧體會遵守規則，仍須另外評估智慧體的實際行為。

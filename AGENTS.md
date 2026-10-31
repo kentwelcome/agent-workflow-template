@@ -12,7 +12,7 @@ The architecture is a small documentation hierarchy:
 
 - `README.md`: English onboarding, adoption instructions, and guideline index. `README.zh-TW.md` is its Traditional Chinese translation.
 - `AGENTS.md`: repository-specific navigation, constraints, and verified tooling facts.
-- `guidelines/`: separate, English-only development, review, issue, and retrospective guides for agents.
+- `guidelines/`: separate, English-only planning, development, review, issue, and retrospective guides for agents.
 - `LEARNING.md`: English-only project lessons and a record of each retrospective.
 
 The suggested work flow is request → scoped issue or plan → implementation → verification → review and finding disposition → authorized delivery → retrospective and reusable learning. These are human/agent responsibilities, not automated stages. Small changes need only a brief plan; do not create a workflow system merely to follow these guides.
@@ -50,6 +50,7 @@ Do not suggest `npm test`, `bun test`, or a build command as working here. When 
 ## Important Files
 
 - [README.md](README.md) and [README.zh-TW.md](README.zh-TW.md): English and Traditional Chinese adoption steps and guide indexes.
+- [Planning](guidelines/planning.md): task breakdown, dependencies, requirement coverage, and verification plans.
 - [Development](guidelines/development.md): scope, architecture, implementation, QA, delivery, and handoff.
 - [Review](guidelines/review.md): evidence-backed findings and review completion.
 - [Issues](guidelines/issues.md): actionable feature and bug reports.

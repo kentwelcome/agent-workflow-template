@@ -6,7 +6,7 @@ Guidelines for agents that assist with software development.
 
 ## Purpose and current scope
 
-This repository provides working agreements for new projects. It includes [Repository Guidelines](AGENTS.md) and separate, English-only guides for agents. Only the README has a Traditional Chinese translation.
+This repository provides working agreements for new projects. It includes [Repository Guidelines](AGENTS.md) and separate guides for agents.
 
 The template contains documentation, with no application code or workflow engine. Reading the guides requires no runtime, package manager, or agent platform. It has no build process, test suite, or CI pipeline.
 
@@ -14,6 +14,7 @@ The template contains documentation, with no application code or workflow engine
 
 | Activity | Guide | Use it for |
 | --- | --- | --- |
+| Planning | [Planning guidelines](guidelines/planning.md) | Task breakdown, dependencies, requirement coverage, and verification plans |
 | Development | [Development guidelines](guidelines/development.md) | Scope, architecture, code patterns, QA, permissions, and handoff |
 | Review | [Review guidelines](guidelines/review.md) | Independent review, specific findings, and how to resolve them |
 | Issues | [Issue guidelines](guidelines/issues.md) | Features, bug reports, acceptance criteria, and blockers |
@@ -45,7 +46,7 @@ Projects can adapt these defaults. The documents do not enforce checks or approv
 
 The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to the separate guidelines and `LEARNING.md`. Do not duplicate their full policies.
 
-For an empty project, use the supplied context and identify decisions that remain open. Do not invent source directories, tooling, or commands. Ask about missing decisions that block setup. If repository evidence conflicts with the supplied context, report the conflict before choosing either.
+For an empty project, use the supplied context and identify decisions that remain open. Do not invent source directories, tooling, or commands. Ask about missing decisions that block setup. If repository evidence conflicts with the supplied context, report the conflict before choosing either. Follow the project's decision and authorization rules when resolving it.
 
 Keep the separate, English-only guideline files for agents. `AGENTS.md` is the entry point, not a replacement for the guides. Every retrospective must update the English-only `LEARNING.md` under the [retrospective guidelines](guidelines/retrospectives.md).
 

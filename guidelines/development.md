@@ -5,6 +5,7 @@
 ## Scope and plan
 
 - Start with the user-visible outcome, observable acceptance criteria, and explicit exclusions. For a small change, write a short plan in the issue or conversation.
+- Use the [planning guidelines](planning.md) for work units, dependencies, requirement coverage, and verification plans.
 - Before editing, read the relevant implementation, repository instructions, and existing patterns. Distinguish current behavior from proposals.
 - Choose the smallest complete change. Ask about consequential ambiguity. Do not ask for facts already available in the repository.
 - Divide work only at independent boundaries. Give each worker a scope, shared contract, and acceptance criteria. Assign one integration owner for shared files. Parallel activity does not permit conflicting edits.

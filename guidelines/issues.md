@@ -8,6 +8,8 @@ Use a title that names the problem or desired outcome. Explain who is affected a
 
 Use the project's existing tracker or planning files. Do not create a second board, identifier scheme, or workflow merely to use this template. For a small task, a short written brief can be enough.
 
+Use the [planning guidelines](planning.md) to divide requirements into work units and connect them to verification. Keep this issue as the source for its requirements and acceptance criteria.
+
 ## Feature or improvement
 
 ```text
