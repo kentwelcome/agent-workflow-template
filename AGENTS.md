@@ -8,12 +8,13 @@ This file describes the template repository only. During adoption, generate the 
 
 ## Architecture & Data Flow
 
-The architecture is a small documentation hierarchy:
+The current structure and state boundaries are documented in [architecture.md](architecture.md). The main entry points are:
 
 - `README.md`: English onboarding, adoption instructions, and guideline index. `README.zh-TW.md` is its Traditional Chinese translation.
 - `AGENTS.md`: repository-specific navigation, constraints, and verified tooling facts.
-- `guidelines/`: separate, English-only planning, development, review, issue, and retrospective guides for agents.
+- `guidelines/`: separate, English-only planning, development, review, issue, retrospective, and team-adoption guides for agents.
 - `LEARNING.md`: English-only project lessons and a record of each retrospective.
+- `teams/`: Dev Lead and Spacedock runbooks. These are instructions, not an execution engine or verified live integration.
 
 The suggested work flow is request → scoped issue or plan → implementation → verification → review and finding disposition → authorized delivery → retrospective and reusable learning. These are human/agent responsibilities, not automated stages. Small changes need only a brief plan; do not create a workflow system merely to follow these guides.
 
@@ -24,6 +25,8 @@ Before planning work, read relevant entries in [LEARNING.md](LEARNING.md). Lesso
 ## Key Directories
 
 - `guidelines/`: English-only guidance for agents. Filenames identify the activity.
+- `teams/`: team-specific runbooks and provider procedures; adopt only the selected team.
+- `research/`: design rationale and acceptance plans, not runtime configuration.
 
 There are no application source, test, build, or script directories. Do not invent directories or describe code that does not exist.
 
@@ -56,6 +59,8 @@ Do not suggest `npm test`, `bun test`, or a build command as working here. When 
 - [Issues](guidelines/issues.md): actionable feature and bug reports.
 - [Retrospectives](guidelines/retrospectives.md): evidence, corrective actions, and durable learning.
 - [LEARNING.md](LEARNING.md): English-only learning records, initially empty for a new project.
+- [Architecture](architecture.md): current documentation structure, state ownership, external dependencies, and limits.
+- [Agent teams](guidelines/agent-teams.md): team selection, project binding, prerequisites, and verification boundaries.
 
 ## Runtime/Tooling Preferences
 

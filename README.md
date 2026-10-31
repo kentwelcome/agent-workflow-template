@@ -10,6 +10,8 @@ This repository provides working agreements for new projects. It includes [Repos
 
 The template contains documentation, with no application code or workflow engine. Reading the guides requires no runtime, package manager, or agent platform. It has no build process, test suite, or CI pipeline.
 
+See [architecture.md](architecture.md) for the current documentation structure and boundaries.
+
 ## Guideline documents
 
 | Activity | Guide | Use it for |
@@ -20,6 +22,7 @@ The template contains documentation, with no application code or workflow engine
 | Issues | [Issue guidelines](guidelines/issues.md) | Features, bug reports, acceptance criteria, and blockers |
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | Improvements based on evidence and lessons for future work |
 | Learning | [Project learning](LEARNING.md) | Reusable lessons and a record of every retrospective |
+| Agent teams | [Team adoption](guidelines/agent-teams.md) | Select and prepare Dev Lead or Spacedock without implicitly launching a team |
 
 ## Working principles
 
@@ -33,6 +36,12 @@ The template contains documentation, with no application code or workflow engine
 
 Projects can adapt these defaults. The documents do not enforce checks or approval steps. They prescribe no fixed reviewer count or coverage percentage.
 
+## Agent team runbooks
+
+Choose [Dev Lead](teams/dev-lead/README.md) for our lead/worker/reviewer process with GitHub Projects or Linear procedures, or [Spacedock](teams/spacedock/README.md) for native workflow preparation. These are reusable instructions, not an installed orchestration engine. Target-host operation and provider integrations remain unverified until their authorized acceptance scenarios run.
+
+Spacedock continuous execution and automated board integration remain future work. Basic project-level tracker selection applies to either team. Follow the [adoption guide](guidelines/agent-teams.md) for prerequisites, project bindings, and verification boundaries.
+
 ## Adopt in a new project
 
 1. Inspect the target project and read the context supplied by the user. Read existing instructions, product documentation, source files, manifests, and scripts. Separate implemented behavior from planned work.
@@ -44,7 +53,8 @@ Projects can adapt these defaults. The documents do not enforce checks or approv
 5. Get the maintainer's agreement on permissions and review requirements. Do not copy another project's permission to push, publish, or spend money.
 6. Create or update root `architecture.md` under the [architecture maintenance rules](guidelines/development.md#maintain-architecturemd). Link it from the project's README and `AGENTS.md`.
 7. Establish issue tracking under the [tracker setup rules](guidelines/issues.md#set-up-issue-tracking): ask which Linear project to use or whether to create a GitHub Project board. Preserve existing trackers and obtain authorization before remote creation.
-8. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
+8. Select and prepare one team under the [team adoption guide](guidelines/agent-teams.md). Adapt only the selected team's files, repair relocated links, and record missing prerequisites. Do not launch the team or install tools as part of preparation.
+9. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
 
 The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to `architecture.md`, the selected issue tracker, the separate guidelines, and `LEARNING.md`. Keep the architecture summary brief and do not duplicate full policies.
 

@@ -1,6 +1,6 @@
 # Agent team design plan
 
-Status: Draft for maintainer review. Implementation has not started.
+Status: Instructional assets authored; document smoke checks and independent standards/spec reviews passed. Live execution and integration acceptance remain unverified.
 
 Date: 2026-10-31
 
@@ -11,11 +11,11 @@ Provide two selectable team implementations during template adoption:
 - **Dev Lead:** our own lead, worker, and independent reviewer process. Its planned scope includes continuous issue execution and GitHub Projects or Linear monitoring and control.
 - **Spacedock:** a project-specific workflow built with native Spacedock stages, workers, review, feedback, and gates. Continuous execution and board integration are reserved for future work in this option.
 
-Both use the same project development policies. They do not share an execution engine, state schema, or control interface. Neither team is implemented in this template today.
+Both use the same project development policies. They do not share an execution engine, state schema, or control interface. The template now provides team runbooks; it does not provide a running team or evidence of operational support.
 
 Recommended initial design: natural-language adoption, one selected team per project, and project-specific instructions linked from `AGENTS.md`. For Dev Lead, start with one explicitly launched lead and one implementation worker at a time; build GitHub Projects support before Linear, without removing Linear from delivery scope. For Spacedock, use its native commissioning and validation path.
 
-This plan requests design review only. Approval of the design does not authorize implementation, installation, board writes, model spending, workflow execution, commits, pushes, PR creation, or merges. Those need the applicable separate instruction.
+The maintainer authorized implementing the reusable assets described here. That instruction does not authorize installation, board writes, model spending for live pilots, workflow execution, commits, pushes, PR creation, or merges. Those need the applicable separate instruction.
 
 ## Agreed requirements and scope
 
@@ -27,7 +27,7 @@ This plan requests design review only. Approval of the design does not authorize
 | Keep executing issues | Dev Lead continues through eligible independent issues within an authorized run; blockers remain visible. |
 | Use Spacedock for the second team | Generate a native project workflow rather than translating Spacedock into Dev Lead mechanics. |
 | Reserve future continuous execution and board integration for Spacedock | Document extension points only. No inactive fields, fake controls, or placeholder implementation. |
-| Review the plan before implementation | This draft is the deliverable. No operational team files are created by this task. |
+| Review the plan before implementation | Design review preceded authorization to implement the reusable assets. Live execution still requires its own prerequisites and approval. |
 
 The existing [README](../README.md) describes a documentation-only template with no engine, runtime requirement, test suite, or CI. This remains the current fact. The plan does not claim that Markdown alone provides reliable scheduling, exclusive ownership, or permission enforcement.
 
@@ -52,9 +52,9 @@ Existing guides continue to own requirements and policy:
 
 Team instructions explain how actors execute these rules. They link to policies rather than duplicating them. Shared policy does not imply identical stage names or retry behavior. Where a team's native behavior conflicts with project policy, adoption must resolve the conflict before declaring setup usable.
 
-Proposed template additions, to be created only after implementation is authorized:
+Template instructional assets:
 
-| Proposed path | Responsibility |
+| Path | Responsibility |
 | --- | --- |
 | `guidelines/agent-teams.md` | Team selection, adoption contract, prerequisites, and availability reporting. |
 | `teams/dev-lead/README.md` | Lead execution loop, continuation, control handling, reconciliation, and project binding requirements. |
@@ -64,7 +64,7 @@ Proposed template additions, to be created only after implementation is authoriz
 | `teams/dev-lead/linear.md` | Verified Linear mapping and equivalent supported operations. |
 | `teams/spacedock/README.md` | Native commissioning/adoption recipe, project policy references, validation, and explicit future scope. |
 
-`teams/` is a proposed new directory, not a current repository fact. These are instructional assets, not a new engine. If a required guarantee cannot be delivered with the selected host/tools, report the gap and propose the smallest specific executable mechanism for review rather than silently claiming a prose rule enforces it.
+`teams/` contains instructional assets, not a new engine. If a required guarantee cannot be delivered with the selected host/tools, report the gap and propose the smallest specific executable mechanism for review rather than silently claiming a prose rule enforces it.
 
 Update both template README versions and repository navigation when the corresponding capability is actually delivered. Preserve the target project's README language during adoption. Do not copy private source-project identities, installation paths, credentials, or inherited delivery permissions.
 
@@ -219,7 +219,7 @@ Its [gate documentation](https://github.com/spacedock-dev/spacedock/blob/15e0bae
 
 ## Implementation work units after approval
 
-Every unit includes its own documentation and verification. No implementation starts merely because this plan exists.
+Every unit includes its own documentation and verification. Authoring a runbook does not complete its live acceptance obligations.
 
 | Work unit | Outcome and affected area | Dependencies | Verification before declaring it delivered |
 | --- | --- | --- | --- |
@@ -258,7 +258,7 @@ External scenarios require separate approval of destinations, credentials, trial
 
 ## Decisions for this review
 
-The two-team direction and Spacedock exclusions are established by the discussion. The following are recommendations awaiting review, not claimed approvals:
+The two-team direction, Spacedock exclusions, prose-first assets, and implementation sequence were accepted for implementation. The following choices govern the runbooks; concrete host and pilot bindings remain unresolved:
 
 1. **Adoption interface:** prose-first project runbooks, plus native Spacedock entry points; no universal manifest/launcher initially.
 2. **Dev Lead operating mode:** one explicitly launched lead, one implementation worker at a time, continuous processing during the session, and explicit successor resume. No automatic daemon supervision yet.
@@ -272,4 +272,21 @@ Before implementation of a live execution path, resolve the target host and owne
 
 The [public research note](automated-issue-execution.md) supplies examples of feedback routing, reconciliation, small work units, and constrained publication. Its earlier recommendation to select an existing orchestrator is superseded by the decision to build our own Dev Lead team and offer native Spacedock separately.
 
-This plan is based on the discussion, current template guides, and inspected upstream documentation. It does not claim working integrations, measured reliability, secure isolation, or successful workflow runs. The next action is maintainer review of this plan, followed by a separate implementation instruction if accepted.
+This plan is based on the discussion, current template guides, and inspected upstream documentation. It does not claim working integrations, measured reliability, secure isolation, or successful workflow runs. Complete the reusable assets and document verification first; resolve the host, ownership mechanism, and separately authorized pilot prerequisites before live execution.
+
+## Implementation status and remaining acceptance
+
+The template implementation adds the seven instructional assets listed above, root `architecture.md`, and navigation in `AGENTS.md` and both READMEs. The existing policy guides remain authoritative. No runtime, service, manifest, CI, or board controller is added.
+
+| Work unit | Instructional deliverable | Remaining acceptance |
+| --- | --- | --- |
+| Shared adoption | Team selection, project binding, preservation rules, and setup report | Exercise adoption into existing and empty projects; document checks alone do not prove agent behavior. |
+| Dev Lead core | Lead, worker, and independent reviewer runbooks, records, and recovery procedure | Choose a host and prove exclusive ownership, delegation, rework, blocked work, successor resume, and changed-requirement handling. |
+| GitHub Projects | Provider mapping and operation/reconciliation procedure | Authorized scratch-board checks for dependencies, progress, controls, concurrent changes, and uncertain effects. |
+| Linear | Provider mapping and operation/reconciliation procedure | The same live acceptance boundaries on an authorized Linear project; GitHub success cannot stand in for Linear evidence. |
+| Spacedock | Native preparation-only recipe, version checks, and verification procedure | Verify against the chosen installed host/version; exercise existing Git/non-Git preparation and separately authorized pilot review, feedback, and held gate. |
+| Integration acceptance | Shared links and explicit capability reporting | Both complete adoption paths and their execution boundaries remain unverified until the above checks pass. |
+
+Live-pilot prerequisites are deliberately unresolved rather than filled with guessed defaults: target host/version, enforceable ownership mechanism, scratch project and tracker, credential access, permitted actions, trial count, expected cost and cap, time/retry limits, expiry, and authorized control actors. Implementation authorization is not a pilot grant. Missing prerequisites block dependent execution, not preparation of these files.
+
+Document verification on 2026-11-01: rendered all 12 added/changed Markdown files; opened 19 unique local link targets across 128 link references; checked 21 fragment references, fenced-block balance, and LF/final-newline conventions. Browser preview showed no horizontal overflow. Independent standards and specification reviews reported no material findings, including no README translation mismatch. These checks do not establish agent adoption behavior, executable API examples, exclusive ownership, recovery, board controls, or native workflow operation. No live pilot, installation, board mutation, or team launch was performed.

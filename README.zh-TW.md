@@ -10,6 +10,8 @@
 
 這個 template 只包含文件，不含應用程式碼或 workflow engine。閱讀這些文件不需要 runtime、package manager 或智慧體平台。這個 repo 也未設定 build process、Test suite 或 CI pipeline。
 
+目前的文件結構與責任邊界請見 [architecture.md](architecture.md)。
+
 ## 準則文件
 
 | 工作類型 | Guide | 適用範圍 |
@@ -20,6 +22,7 @@
 | Issues | [Issue guidelines](guidelines/issues.md) | 功能、bug reports、驗收條件與阻礙 |
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | 以證據支持改善，並整理供日後工作使用的經驗 |
 | Learning | [Project learning](LEARNING.md) | 可重用的經驗，以及每次 retrospective 的紀錄 |
+| Agent teams | [Team adoption](guidelines/agent-teams.md) | 選擇並準備 Dev Lead 或 Spacedock，不會因此自動啟動團隊 |
 
 ## 工作原則
 
@@ -33,6 +36,12 @@
 
 各專案可以調整這些預設原則。文件本身不會強制執行檢查或關卡，也不規定固定的 review 參與人數或覆蓋率門檻。
 
+## 智慧體團隊操作指引
+
+選擇 [Dev Lead](teams/dev-lead/README.md)，使用我們的 lead／worker／reviewer 流程與 GitHub Projects 或 Linear 操作程序；或選擇 [Spacedock](teams/spacedock/README.md)，準備原生 workflow。這些是可重用的指引，不是已安裝的 orchestration engine。目標 host 上的運作與 provider 整合，仍須執行經授權的驗收情境，才能視為已驗證。
+
+Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作。兩種團隊都適用專案層級的追蹤工具選擇規則。前置條件、專案設定與驗證邊界請依[導入準則](guidelines/agent-teams.md)處理。
+
 ## 導入新專案
 
 1. 檢查目標專案，並閱讀使用者提供的背景與需求。查閱既有指引、產品文件、原始碼、manifests 與 scripts，區分已實作的行為與規劃中的工作。
@@ -44,7 +53,8 @@
 5. 與維護者確認權限邊界及 review 要求。不可沿用其他專案對 push、publish 或付費操作的授權。
 6. 依[架構維護規則](guidelines/development.md#maintain-architecturemd)，建立或更新專案根目錄的 `architecture.md`，並從專案 README 與 `AGENTS.md` 加入連結。
 7. 依[追蹤工具設定規則](guidelines/issues.md#set-up-issue-tracking)設定 issue 追蹤：詢問要使用哪個 Linear project，或是否建立 GitHub Project board。保留既有追蹤工具，建立遠端 board 前須取得授權。
-8. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。
+8. 依[團隊導入準則](guidelines/agent-teams.md)選擇並準備一種團隊。只調整選定團隊的檔案，修正搬移後的連結，並記錄缺少的前置條件。準備階段不啟動團隊，也不安裝工具。
+9. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。
 
 產生的 `AGENTS.md` 必須說明專案用途、架構、data flow、目錄、指令、code patterns、重要檔案、runtime 與 QA。以連結引用 `architecture.md`、選定的 issue 追蹤工具、各份準則與 `LEARNING.md`。架構摘要保持簡短，不要重複整份政策。
 
