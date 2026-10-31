@@ -25,6 +25,10 @@
 
 智慧體應依 repo 證據完成可做的準備，再回報變更、缺少的前提與下一步。它只需詢問無法從專案取得的決策或權限，不應要求你重填所有設定。詳見[導入規則](../guidelines/agent-teams.md)。
 
+來源 template 的版本記錄於 [VERSION](../VERSION)；目前的 `0.1.0` baseline 尚未建立 tag，也尚未 release。導入通過完整驗證後，智慧體才在目標 `AGENTS.md` 或其連結的導入紀錄中，記下來源 repo、來源版本、完整且不可變的 commit SHA、調整過的路徑或區段，以及刻意保留的差異。來源版本必須與該 SHA 下的 `VERSION` 相符。若有來源 tag，須解析成完整 SHA；不可替尚未 commit 的內容編造來源 revision。
+
+智慧體最後才在目標根目錄 `.agent-workflow-template-version` 寫入純來源版本號及換行，不改動 app 的 `VERSION` 或 package 版本。若缺少來源證據或尚未完成驗證，導入仍未完成，須明確列出待處理事項。詳見 [template 更新準則](../guidelines/template-updates.md)。
+
 ## 2. 用 Task Garden 試一批小工作
 
 **Task Garden** 是虛構的既有待辦事項 app。使用 scratch repo 與你選定的既有 GitHub Project 或 Linear project。以下是需求示例，不是已執行紀錄，也不是真正的 issue ID。
@@ -94,3 +98,17 @@ Spacedock 使用原生 first officer、workflow、階段報告與人工 gate，�
 | 繼續 | 「先核對原生狀態與仍在執行的 worker，再在有效授權內繼續。」 |
 
 智慧體應使用已安裝版本支援的實際入口，先說明並取得原生 state、Git、hooks、dispatch 或付費效果所需的授權。準備時不執行 commissioning 或 pilot；不要把「commission，但不要跑」當作準備模式，也不要發明通用 launcher。Gate 批准不等於 commit／push／PR／merge 許可；原生行為若與權限衝突，先解決再繼續。
+
+## 7. 更新已導入的 template
+
+使用實際可存取的來源 revision：
+
+```text
+請規劃將智慧體工作流程更新到［可存取的 template 版本或 revision］。
+從該 template 讀取更新指引，不是從目前專案讀取。
+先列出變更與衝突供 review，不要直接套用。
+```
+
+智慧體應比對新舊來源的確切 revision，以及專案本身的調整。版本標記記錄的是 baseline，不代表內容與來源逐位元組相同。缺少 baseline 證據時應先釐清，不可猜測。更新須保留專案指引、架構、經驗紀錄、語言、權限，以及選定的團隊或不使用團隊的決定；不會默默切換團隊，也不會因為上游沒有某段專案程式碼就將其刪除。
+
+只在專案權限內套用已 review 的範圍。通過完整驗證後才更新來源紀錄，並最後寫入版本標記。若驗證失敗，保留舊標記並回報待處理事項。[更新準則](../guidelines/template-updates.md)留在 template repo，不要複製到你的專案；需要更新時，智慧體再從選定的新 template 讀取。這不是自動更新器，也不授予 commit、push、release、安裝或啟動團隊的權限。

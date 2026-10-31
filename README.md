@@ -12,6 +12,8 @@ The template contains documentation, with no application code or workflow engine
 
 See [architecture.md](architecture.md) for the current documentation structure and boundaries.
 
+The current template version is in [VERSION](VERSION). [CHANGELOG.md](CHANGELOG.md) records the changes. The current `0.1.0` baseline is untagged and unreleased. A version file does not mean a release or tag exists.
+
 ## Guideline documents
 
 | Activity | Guide | Use it for |
@@ -23,6 +25,7 @@ See [architecture.md](architecture.md) for the current documentation structure a
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | Improvements based on evidence and lessons for future work |
 | Learning | [Project learning](LEARNING.md) | Reusable lessons and a record of every retrospective |
 | Agent teams | [Team adoption](guidelines/agent-teams.md) | Choose no team, Dev Lead, or Spacedock; opting in prepares a team without launching it |
+| Template updates | [Template update guidelines](guidelines/template-updates.md) | Record adoption provenance and review later changes without overwriting project customizations |
 
 ## Working principles
 
@@ -50,7 +53,7 @@ Spacedock continuous execution and automated board integration remain future wor
 
 1. Inspect the target project and read the context supplied by the user. Read existing instructions, product documentation, source files, manifests, and scripts. Separate implemented behavior from planned work.
 2. Generate a project-specific `AGENTS.md` in English. Do not copy this template's `AGENTS.md` or treat its repository facts as defaults. If the target already has one, update it without discarding existing instructions. Base its content on the target project and the user's requirements.
-3. Copy or merge `guidelines/` and `LEARNING.md` without overwriting existing policies or learning records. Do not copy `.git`, local configuration, private evidence, or credentials. For a new project, start with empty learning sections instead of importing another project's history.
+3. Copy or merge the project guidelines and `LEARNING.md` without overwriting existing policies or learning records. Exclude `guidelines/template-updates.md`: it stays in this template repo. For project updates, read it from the selected template source revision. Do not copy `.git`, local configuration, private evidence, or credentials. For a new project, start with empty learning sections instead of importing another project's history.
 4. Add guide links to the project README. Preserve its product documentation. Adapt the policies to the project. Record policy changes in the guide that owns each topic.
 
    The two README versions introduce this template only. Do not copy them into the target project or create a translated README as part of adoption. Keep the target project's existing README language. For a new README, use the project's chosen language.
@@ -59,6 +62,7 @@ Spacedock continuous execution and automated board integration remain future wor
 7. Establish issue tracking under the [tracker setup rules](guidelines/issues.md#set-up-issue-tracking): ask which Linear project to use or whether to create a GitHub Project board. Preserve existing trackers and obtain authorization before remote creation.
 8. Choose no team, Dev Lead, or Spacedock under the [team adoption guide](guidelines/agent-teams.md). If you opt in, adapt only the selected team's files, repair relocated links, and record missing prerequisites. Otherwise, finish adoption without adding a team. Preparation does not launch teams or install tools.
 9. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
+10. Only after full adoption verification, record the source repo, source version, and immutable full commit SHA. The source `VERSION` at that SHA must match the recorded version. Record adapted paths or sections and deliberate deviations in the target `AGENTS.md` or linked adoption notes. If a source tag is available, resolve it to its full SHA. Do not invent a tag or commit for uncommitted content. Then write the plain source version and a newline to the target root `.agent-workflow-template-version`. Do not overwrite the application's `VERSION` or package version. If verification is incomplete or the source cannot be identified, report what is pending without marking adoption complete. Follow the [template update guidelines](guidelines/template-updates.md).
 
 The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to `architecture.md`, the selected issue tracker, the separate guidelines, and `LEARNING.md`. Keep the architecture summary brief and do not duplicate full policies.
 
@@ -79,6 +83,19 @@ Do not commit, push, publish, or perform other unauthorized external actions.
 ```
 
 If the agent tool does not load `AGENTS.md` automatically, tell it to read the file. Markdown files do not install tool integrations or enforce a workflow.
+
+## Update an adopted project
+
+Read the [template update guidelines](guidelines/template-updates.md) from the selected newer template revision, not from the adopting project. Projects do not need a copy of that file. Compare the exact old and new source revisions alongside the target project's customizations; do not replace adapted files wholesale. Preserve project instructions, architecture, learning records, language, permissions, and the selected team or no-team choice. A recorded version identifies the adopted baseline, not byte-for-byte identity with the source.
+
+Ask for a plan first:
+
+```text
+Plan an update from our recorded template baseline to [accessible source revision].
+Read the update instructions from that template revision. Show the changes and conflicts for review before applying.
+```
+
+Do not guess a missing baseline or silently switch teams. Apply only the reviewed scope within project permissions. Only after full verification, update source provenance and write the marker last. If an update fails, leave the old marker in place and report pending work. This is a documented process, not an automatic updater.
 
 ## Maintain the template
 

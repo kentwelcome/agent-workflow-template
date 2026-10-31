@@ -12,7 +12,7 @@ The current structure and state boundaries are documented in [architecture.md](a
 
 - `README.md`: English onboarding, adoption instructions, and guideline index. `README.zh-TW.md` is its Traditional Chinese translation.
 - `AGENTS.md`: repository-specific navigation, constraints, and verified tooling facts.
-- `guidelines/`: separate, English-only planning, development, review, issue, retrospective, and team-adoption guides for agents.
+- `guidelines/`: separate, English-only planning, development, review, issue, retrospective, team-adoption, and template-update guides for agents.
 - `LEARNING.md`: English-only project lessons and a record of each retrospective.
 - `teams/`: Dev Lead and Spacedock runbooks. These are instructions, not an execution engine or verified live integration.
 - `docs/`: human-facing guides. The agent-team guide has English and Traditional Chinese versions with equivalent examples and permission boundaries; keep the pair aligned when changing either. This does not require translations in adopting projects.
@@ -22,6 +22,8 @@ The suggested work flow is request → scoped issue or plan → implementation �
 Keep each policy in its owning guide and link to it instead of duplicating it here. This template's two README versions must preserve the same meaning. Neither language overrides the other. Resolve substantive disagreements with the maintainer. These README translation requirements apply only to this template repository. Do not include them in generated project instructions. Preserve the target project's README language.
 
 Before planning work, read relevant entries in [LEARNING.md](LEARNING.md). Lessons do not override project rules. Keep the separate guideline files during adoption. Every retrospective must update `LEARNING.md` as required by the [retrospective guide](guidelines/retrospectives.md).
+
+Maintain template versions and adoption-impact notes under the [template update rules](guidelines/template-updates.md). That guide stays in this template repository; exclude it from project adoption and read it from the selected newer template revision for upgrades. `VERSION` identifies this template, not an adopting application's version. A version change does not authorize a tag, release, commit, or push.
 
 ## Key Directories
 
@@ -64,6 +66,8 @@ Do not suggest `npm test`, `bun test`, or a build command as working here. When 
 - [Architecture](architecture.md): current documentation structure, state ownership, external dependencies, and limits.
 - [Agent teams](guidelines/agent-teams.md): team selection, project binding, prerequisites, and verification boundaries.
 - [Human user guide](docs/agent-team-guide.md) and [Traditional Chinese version](docs/agent-team-guide.zh-TW.md): example-led team setup, management, review, and delivery.
+- [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md): template version and adoption-impact history.
+- [Template updates](guidelines/template-updates.md): adoption version records, source provenance, and customization-preserving upgrades.
 
 ## Runtime/Tooling Preferences
 

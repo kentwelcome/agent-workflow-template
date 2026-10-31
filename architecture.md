@@ -16,6 +16,7 @@ This repository is a documentation-only template for agents assisting with softw
 | [Spacedock runbook](teams/spacedock/README.md) | Native workflow preparation and validation recipe. Spacedock supplies its own execution/state mechanisms when separately installed in a target environment. |
 | [LEARNING.md](LEARNING.md) | Reusable lessons and retrospective records. A new project starts with its own learning history. |
 | [Design plan](research/agent-team-design-plan.md) | Design rationale, scope, acceptance scenarios, and remaining operational verification. Research is not runtime configuration. |
+| [VERSION](VERSION), [CHANGELOG.md](CHANGELOG.md), and [template update guide](guidelines/template-updates.md) | Template-owned version identity, adoption-impact history, and agent-led upgrade procedure. The update guide stays here rather than being copied into adopting projects. These do not implement an automatic updater. |
 
 ## Adoption and execution flow
 
@@ -26,6 +27,8 @@ Both teams link to shared policy. Dev Lead uses its own role and provider proced
 ## State and external dependencies
 
 The template stores Markdown instructions, design records, and project lessons in Git. It stores no worker sessions, live queue, credentials, or control state.
+
+Adopting projects record the completed template baseline in `.agent-workflow-template-version`, separate from their application version. Their existing instructions retain the exact source revision, adapted locations, and deliberate deviations. An upgrade compares old and new template sources with local customizations and advances the marker only after verification. The marker is provenance, not proof of identical files or runtime compatibility.
 
 In a target project, the issue tracker owns requirements, priority, and dependencies. A Dev Lead execution record owns attempt linkage and execution evidence under the lead's control. The chosen host must supply or support verified exclusive ownership and lifecycle operations; Markdown is not a lock. Spacedock instead owns native workflow state. Project instructions describe permissions but are not authorization grants.
 

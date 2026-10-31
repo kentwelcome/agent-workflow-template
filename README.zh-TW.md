@@ -12,6 +12,8 @@
 
 目前的文件結構與責任邊界請見 [architecture.md](architecture.md)。
 
+目前的 template 版本記錄於 [VERSION](VERSION)，變更記錄見 [CHANGELOG.md](CHANGELOG.md)。目前的 `0.1.0` baseline 尚未建立 tag，也尚未 release。版本檔案不代表已有 release 或 tag。
+
 ## 準則文件
 
 | 工作類型 | Guide | 適用範圍 |
@@ -23,6 +25,7 @@
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | 以證據支持改善，並整理供日後工作使用的經驗 |
 | Learning | [Project learning](LEARNING.md) | 可重用的經驗，以及每次 retrospective 的紀錄 |
 | Agent teams | [Team adoption](guidelines/agent-teams.md) | 選擇不使用團隊、Dev Lead 或 Spacedock；選用團隊只會準備，不會啟動 |
+| Template updates | [Template update guidelines](guidelines/template-updates.md) | 記錄導入來源，review 後續變更，不覆寫專案調整 |
 
 ## 工作原則
 
@@ -50,7 +53,7 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 
 1. 檢查目標專案，並閱讀使用者提供的背景與需求。查閱既有指引、產品文件、原始碼、manifests 與 scripts，區分已實作的行為與規劃中的工作。
 2. 以英文產生目標專案專屬的 `AGENTS.md`。不要複製此 template 的 `AGENTS.md`；其中描述的是這個 repo 的實際情況，不是目標專案的預設值。若目標專案已有該檔案，應保留既有指引，依目標專案與使用者需求更新內容。
-3. 複製或整合 `guidelines/` 與 `LEARNING.md`，不可覆寫既有政策或經驗紀錄。不要複製 `.git`、本機設定、私人證據或 credentials。新專案的經驗區段應從空白開始，不要匯入其他專案的歷史紀錄。
+3. 複製或整合專案適用的準則與 `LEARNING.md`，不可覆寫既有政策或經驗紀錄。排除 `guidelines/template-updates.md`：它保留在此 template repo，更新專案時再從選定的 template 來源 revision 讀取。不要複製 `.git`、本機設定、私人證據或 credentials。新專案的經驗區段應從空白開始，不要匯入其他專案的歷史紀錄。
 4. 在專案自己的 README 加入準則連結，保留既有產品文件。依專案需求保留或調整政策，並在對應的準則中記錄政策變更。
 
    兩種語言的 README 只用來介紹此 template。導入時不要將它們複製到目標專案，也不要因此新增 README 翻譯。保留目標專案既有的 README 語言；若需建立 README，使用該專案選定的語言。
@@ -59,6 +62,7 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 7. 依[追蹤工具設定規則](guidelines/issues.md#set-up-issue-tracking)設定 issue 追蹤：詢問要使用哪個 Linear project，或是否建立 GitHub Project board。保留既有追蹤工具，建立遠端 board 前須取得授權。
 8. 依[團隊導入準則](guidelines/agent-teams.md)選擇不使用團隊、Dev Lead 或 Spacedock。若選用團隊，只調整選定團隊的檔案、修正搬移後的連結，並記錄缺少的前置條件；否則不新增團隊，直接完成導入。準備階段不啟動團隊，也不安裝工具。
 9. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。
+10. 導入通過完整驗證後，才在目標 `AGENTS.md` 或其連結的導入紀錄中，記下來源 repo、來源版本、完整且不可變的 commit SHA、調整過的路徑或區段，以及刻意保留的差異。來源版本必須與該 SHA 下的 `VERSION` 相符。若有來源 tag，須解析成完整 SHA；不可替尚未 commit 的內容編造 tag 或 commit。最後在目標根目錄 `.agent-workflow-template-version` 寫入該純版本號及換行，不可覆寫應用程式的 `VERSION` 或 package 版本。若驗證未完成或無法確認來源，回報待處理事項，不要標記導入完成。詳見 [template 更新準則](guidelines/template-updates.md)。
 
 產生的 `AGENTS.md` 必須說明專案用途、架構、data flow、目錄、指令、code patterns、重要檔案、runtime 與 QA。以連結引用 `architecture.md`、選定的 issue 追蹤工具、各份準則與 `LEARNING.md`。架構摘要保持簡短，不要重複整份政策。
 
@@ -79,6 +83,19 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 ```
 
 若智慧體工具不會自動載入 `AGENTS.md`，應明確要求它讀取。複製 Markdown 不會安裝工具整合，也不會強制執行 workflow。
+
+## 更新已導入的專案
+
+從選定的新 template revision 讀取 [template 更新準則](guidelines/template-updates.md)，不要從導入後的專案讀取；專案不需要保留這份檔案。比對新舊來源的確切 revision，以及目標專案的調整；不要整份取代調整過的檔案。保留專案指引、架構、經驗紀錄、語言、權限，以及選定的團隊或不使用團隊的決定。版本紀錄只用來識別導入的 baseline，不代表內容與來源逐位元組相同。
+
+先請智慧體提出方案：
+
+```text
+請規劃從已記錄的 template baseline 更新到［可存取的來源 revision］。
+從該 template revision 讀取更新指引，先列出變更與衝突供 review，不要直接套用。
+```
+
+不要猜測缺少的 baseline，也不要默默切換團隊。只在專案權限內套用已 review 的範圍。通過完整驗證後才更新來源紀錄，並最後寫入版本標記；失敗時保留舊標記，明確列出待處理事項。這是文件化的流程，不是自動更新器。
 
 ## 維護 template
 

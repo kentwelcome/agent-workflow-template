@@ -1,0 +1,25 @@
+# Changelog
+
+This file records template changes and adoption impact, not the adopting project's releases. See [template updates](guidelines/template-updates.md) for version rules and the upgrade procedure. A version entry does not mean a Git tag or GitHub Release exists.
+
+## 0.1.0 — Unreleased
+
+Initial versioned baseline. No release date or tag is assigned yet.
+
+### Included
+
+- Shared planning, development, review, issue, retrospective, and learning guidance.
+- Root `architecture.md` maintenance and project-level issue-tracker selection rules.
+- Optional Dev Lead or Spacedock team instructions, with no-team adoption supported.
+- English and Traditional Chinese human guides with short management prompts.
+- Template version tracking and a customization-preserving upgrade procedure kept in the template repo, not copied into adopting projects.
+
+### Adoption impact
+
+For new adoption, follow the version-recording procedure after verifying the adopted files. The target's `.agent-workflow-template-version` identifies its template baseline, not its application version. Retain the exact source revision and adaptation notes in the project's instructions.
+
+For projects adopted before version tracking existed, do not assume they match `0.1.0`. Establish their source baseline from evidence, or perform the documented baseline reconciliation before assigning a version. Do not replace customized instructions or project learning with template copies.
+
+### Limits
+
+Team runbooks are instructional assets, not an orchestration engine. Live host/provider acceptance and Spacedock execution remain unverified. This version does not grant installation, execution, remote-write, or delivery permissions.

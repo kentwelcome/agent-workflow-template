@@ -24,6 +24,12 @@ No team means no new team files, project binding, installation, or team run. It 
 An opt-in prepares instructions only. It does not install tools, initialize Git, or start workers. Tracker creation also needs separate permission.
 The agent preserves existing instructions, workflows, learning records, and README language. It reports overlap before changes and asks only about unresolved decisions.
 
+The source template version is in [VERSION](../VERSION). The current `0.1.0` baseline is untagged and unreleased.
+
+After full adoption verification, the agent records the source repo, source version, and immutable full commit SHA. The source `VERSION` at that SHA must match the recorded version. The agent records adapted paths or sections and deliberate deviations in the target `AGENTS.md` or linked adoption notes. If a tag is available, it resolves the tag to its full SHA. It does not invent a source revision for uncommitted content.
+
+The agent writes the plain source version and a newline to the target root `.agent-workflow-template-version` last. It does not change the app's `VERSION` or package version. If source evidence or verification is missing, adoption remains incomplete and the agent reports pending work. See the [template update guidelines](../guidelines/template-updates.md).
+
 ## 2. Try Task Garden
 
 **Task Garden** is a fictional existing task-list app. These examples are not completed work or real issue identities.
@@ -110,3 +116,17 @@ Before operation, the agent reports required Git/state effects, costs, limits, a
 Native gate approval does not authorize commit, push, PR, or merge.
 This template supplies documents only. Actual tools, access, and permissions are required. Missing prerequisites stay explicit, not simulated.
 For details, see [team adoption](../guidelines/agent-teams.md), the [Dev Lead runbook](../teams/dev-lead/README.md), and the [Spacedock runbook](../teams/spacedock/README.md).
+
+## 7. Update the adopted template
+
+Use an actual accessible source revision:
+
+```text
+Plan a workflow update to [accessible template version or revision].
+Read the update instructions from that template, not from this project.
+Show the changes and conflicts for review before applying.
+```
+
+The agent compares the exact old and new source revisions alongside your project's customizations. A version marker records an adopted baseline, not byte-for-byte identity. Missing baseline evidence must be resolved, not guessed. Updates preserve project instructions, architecture, learning records, language, permissions, and the selected team or no-team choice. They do not silently switch teams or delete project code because it is absent upstream.
+
+Apply only the reviewed scope within project permissions. After full verification, update source provenance and write the version marker last. If verification fails, keep the old marker and report pending work. The [update guide](../guidelines/template-updates.md) stays in the template repo. Do not copy it into your project. When needed, the agent reads it from the selected newer template source revision. This is not an automatic updater and grants no commit, push, release, installation, or team-launch permission.
