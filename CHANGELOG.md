@@ -13,6 +13,7 @@ Initial versioned baseline. No release date or tag is assigned yet.
 - Optional Dev Lead or Spacedock team instructions, with no-team adoption supported.
 - English and Traditional Chinese human guides with short management prompts.
 - Template version tracking and a customization-preserving upgrade procedure kept in the template repo, not copied into adopting projects.
+- A template-only release process with consistency review and wording refinement before separate release-metadata commits.
 
 ### Adoption impact
 
