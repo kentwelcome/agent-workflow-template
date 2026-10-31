@@ -99,6 +99,8 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 
 ## 維護 template
 
+publish 版本前，請遵循僅適用於此 template 的 [release process](RELEASING.md)。先 review 準則的一致性並修整措辭，再更新版本與 changelog；內容修改和版本、changelog 更新必須分開 commit。
+
 每項政策只保留一份英文準則。此 template 的 README 提供中文翻譯，這兩個版本應一起更新，保持意思一致；採用 template 的專案不需遵循這項雙語要求。檔名、範例、權限邊界與要求強度必須一致。兩種 README 語言沒有優先順序；若內容意思不同，應由維護者決定如何調整。
 
 這個 repo 只有文件，品質檢查涵蓋顯示效果、連結與內容一致性，也要檢查範例是否含有私人資訊，以及工具相關敘述是否正確。目前沒有提供 build、測試或 lint 指令。文件檢查通過不能證明智慧體會遵守規則，仍須另外評估智慧體的實際行為。

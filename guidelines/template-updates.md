@@ -19,6 +19,8 @@ Do not replace a target application's `VERSION`, package version, or release pro
 
 ## Maintain source versions
 
+For template releases, follow the [release process](../RELEASING.md). Complete consistency review and wording refinement before preparing release metadata. Keep content-review changes and version/changelog updates in separate commits.
+
 Use `MAJOR.MINOR.PATCH` without a `v` prefix in `VERSION` and the target marker. Record the affected policies, adoption changes, and any migration actions in the changelog.
 
 | Change | Version rule |

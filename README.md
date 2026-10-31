@@ -99,6 +99,8 @@ Do not guess a missing baseline or silently switch teams. Apply only the reviewe
 
 ## Maintain the template
 
+Follow the template-only [release process](RELEASING.md) before publishing a version. Review guideline consistency and refine wording first. Commit content changes separately from version and changelog updates.
+
 Keep each policy in one English guide. This template's README has a Chinese translation. Update these two README versions together so that their meaning stays the same. This requirement does not apply to projects that adopt the template. Preserve filenames, examples, permissions, and the strength of each requirement. Ask the maintainer to resolve differences in meaning.
 
 Neither README language takes priority over the other.
