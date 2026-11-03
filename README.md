@@ -66,6 +66,12 @@ Spacedock continuous execution and automated board integration remain future wor
 
 The generated `AGENTS.md` must describe the project's purpose, architecture, data flow, directories, commands, code patterns, important files, runtime, and QA. Link to `architecture.md`, the selected issue tracker, the separate guidelines, and `LEARNING.md`. Keep the architecture summary brief and do not duplicate full policies.
 
+Also add this short feedback instruction to the generated `AGENTS.md`, using its existing template source record:
+
+> When asked to contribute workflow improvements upstream, read the contribution guide from the recorded template source. Prepare a reusable diff and PR description for review. Do not publish without authorization.
+
+Keep `CONTRIBUTING.md` and `.github/pull_request_template.md` in the template repo; do not copy them or replace the target project's contribution guide or PR template. This feedback path needs no new target metadata file, scripts, services, CI, or agent team.
+
 For an empty project, use the supplied context and identify decisions that remain open. Do not invent source directories, tooling, or commands. Ask about missing decisions that block setup. If repository evidence conflicts with the supplied context, report the conflict before choosing either. Follow the project's decision and authorization rules when resolving it.
 
 Keep the separate, English-only guideline files for agents. `AGENTS.md` is the entry point, not a replacement for the guides. Every retrospective must update the English-only `LEARNING.md` under the [retrospective guidelines](guidelines/retrospectives.md).
@@ -96,6 +102,16 @@ Read the update instructions from that template revision. Show the changes and c
 ```
 
 Do not guess a missing baseline or silently switch teams. Apply only the reviewed scope within project permissions. Only after full verification, update source provenance and write the marker last. If an update fails, leave the old marker in place and report pending work. This is a documented process, not an automatic updater.
+
+## Contribute improvements
+
+If you improved the adopted workflow, ask your agent:
+
+```text
+Prepare feedback to the workflow template from our guideline improvements.
+```
+
+The agent follows the upstream [contribution guide](CONTRIBUTING.md), prepares a focused change against current upstream, and fills the [PR template](.github/pull_request_template.md) for review. It excludes private project details and reports verification limits. Commit, push, and PR creation require explicit authorization. Contributing does not update the project's adopted version.
 
 ## Maintain the template
 

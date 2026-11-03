@@ -66,6 +66,12 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 
 產生的 `AGENTS.md` 必須說明專案用途、架構、data flow、目錄、指令、code patterns、重要檔案、runtime 與 QA。以連結引用 `architecture.md`、選定的 issue 追蹤工具、各份準則與 `LEARNING.md`。架構摘要保持簡短，不要重複整份政策。
 
+也在產生的 `AGENTS.md` 加入以下簡短的回饋指引，沿用既有的 template 來源紀錄。寫入目標檔案時使用英文，對應內容如下：
+
+> 當使用者要求將 workflow 改善回饋至上游時，從已記錄的 template 來源讀取貢獻指南。準備可重用的 diff 與 PR 說明供 review。未經授權，不得 publish。
+
+`CONTRIBUTING.md` 與 `.github/pull_request_template.md` 保留在 template repo；不要複製到目標專案，也不要取代目標專案的貢獻指南或 PR template。這條回饋途徑不需要在目標專案新增 metadata 檔案、scripts、服務、CI 或智慧體團隊。
+
 若專案仍是空的，依使用者提供的背景撰寫，並指出尚未決定的事項。不要編造原始碼目錄、工具或指令。若未決事項會阻礙專案設定，應向使用者詢問。若 repo 證據與使用者提供的背景不一致，應先說明衝突，再依專案的決策與授權規則處理。
 
 保留分別成篇、供智慧體使用的英文準則。`AGENTS.md` 是閱讀入口，不取代其他準則。每次 retrospective 都必須依 [retrospective 準則](guidelines/retrospectives.md)更新 `LEARNING.md`，並以英文撰寫。
@@ -96,6 +102,16 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 ```
 
 不要猜測缺少的 baseline，也不要默默切換團隊。只在專案權限內套用已 review 的範圍。通過完整驗證後才更新來源紀錄，並最後寫入版本標記；失敗時保留舊標記，明確列出待處理事項。這是文件化的流程，不是自動更新器。
+
+## 回饋改善
+
+若已改善導入後的 workflow，可以請智慧體：
+
+```text
+請將我們對準則的改善整理成給 workflow template 的回饋。
+```
+
+智慧體依上游的[貢獻指南](CONTRIBUTING.md)，以上游目前的版本為基準，準備範圍明確的修改，並填寫 [PR template](.github/pull_request_template.md) 供 review。內容須排除私人專案資訊，並說明驗證限制。Commit、push 與建立 PR 都需要明確授權。回饋不會更新專案已導入的版本。
 
 ## 維護 template
 

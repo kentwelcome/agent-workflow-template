@@ -45,6 +45,12 @@ There are no application source, test, build, or script directories. Do not inve
 
 Do not suggest `npm test`, `bun test`, or a build command as working here. When a consuming project adopts the template, replace this section with commands verified against that project's manifests and scripts.
 
+## Post-merge checkout
+
+After an authorized PR merge is confirmed, return this checkout to `main`, fetch the latest remote code with `git fetch origin`, and update local `main` with `git merge --ff-only origin/main`. Fetching alone does not update the working tree.
+
+Preserve local changes. If switching branches would overwrite work, or local `main` cannot fast-forward, stop and report the blocker rather than resetting, discarding changes, or forcing the update. This cleanup does not authorize another merge, commit, push, tag, or release.
+
 ## Code Conventions & Common Patterns
 
 - Use ATX Markdown headings, fenced code blocks with language labels, relative links, UTF-8, LF line endings, and a final newline. Keep prose concise and examples runnable or explicitly illustrative.
@@ -68,6 +74,7 @@ Do not suggest `npm test`, `bun test`, or a build command as working here. When 
 - [Human user guide](docs/agent-team-guide.md) and [Traditional Chinese version](docs/agent-team-guide.zh-TW.md): example-led team setup, management, review, and delivery.
 - [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md): template version and adoption-impact history.
 - [Template updates](guidelines/template-updates.md): adoption version records, source provenance, and customization-preserving upgrades.
+- [Contributing](CONTRIBUTING.md): preparing reusable upstream feedback and using the template-only PR template without exposing private project content.
 
 ## Runtime/Tooling Preferences
 

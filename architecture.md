@@ -18,6 +18,7 @@ This repository is a documentation-only template for agents assisting with softw
 | [Design plan](research/agent-team-design-plan.md) | Design rationale, scope, acceptance scenarios, and remaining operational verification. Research is not runtime configuration. |
 | [VERSION](VERSION), [CHANGELOG.md](CHANGELOG.md), and [template update guide](guidelines/template-updates.md) | Template-owned version identity, adoption-impact history, and agent-led upgrade procedure. The update guide stays here rather than being copied into adopting projects. These do not implement an automatic updater. |
 | [Release process](RELEASING.md) | Template-only consistency review, wording refinement, separate content and release-metadata commits, and authorized tag/publication procedure. Not copied into adopting projects. |
+| [Contribution guide](CONTRIBUTING.md) and [PR template](.github/pull_request_template.md) | Upstream-only procedure and PR structure for reusable workflow feedback. Adopted projects receive only a short instruction in their generated `AGENTS.md`, reusing existing source metadata. No synchronization service or team dependency is added. |
 
 ## Adoption and execution flow
 
