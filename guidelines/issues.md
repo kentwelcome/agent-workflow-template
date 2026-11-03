@@ -52,6 +52,12 @@ Start work when its outcome, boundaries, and acceptance are clear enough to exec
 
 Keep blocked work visible. State the missing prerequisite, what you tried, who can unblock it, and the next action. Continue related work only if it is independent.
 
+### Progress comments
+
+Lead with the concrete outcome, blocker, or decision; link sanitized durable evidence and related issues or PRs rather than repeating detailed reports. Mention a human only when action is needed and their account identity is confirmed. Omit secrets, raw logs, private transcripts, and temporary local paths. If nothing relevant changed, do not post another update. Publication requires authorization.
+
+### Closure
+
 Close an issue only in one of these cases:
 
 - You have evidence for its acceptance criteria.

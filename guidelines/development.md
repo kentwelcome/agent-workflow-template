@@ -46,6 +46,10 @@ Use the consuming project's declared runtime, package manager, lockfile, and sup
 - Use realistic, authorized cases for live evaluations. Use synthetic fixtures for isolated tests, not as substitutes for missing real-world evidence. Preserve inconclusive results rather than manufacturing a difference.
 - Report each command or scenario, result, and limitation. Do not report skipped or blocked checks as passes. Treat coverage percentages and reviewer counts as project decisions, not universal defaults.
 
+For service or agent-tool scenarios, preflight the actual caller-facing endpoint and complete inputs before authorized costly work. Check caller decisions separately from transport success when interpretation is part of the outcome. Keep independent checks independent, and preserve inconclusive results.
+
+Distinguish a completed command or trial from termination of its controller and owned resources. On success, failure, or cancellation, confirm authorized cleanup and process termination separately; report uncertain cleanup rather than claiming completion.
+
 For documentation-only changes, verify rendering, local links, examples, and factual claims. If the project maintains translations, also verify their meaning. These checks establish document quality, not agent compliance.
 
 ## Delivery and handoff

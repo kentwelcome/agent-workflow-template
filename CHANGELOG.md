@@ -2,6 +2,12 @@
 
 This file records template changes and adoption impact, not the adopting project's releases. See [template updates](guidelines/template-updates.md) for version rules and the upgrade procedure. A version entry does not mean a Git tag or GitHub Release exists.
 
+## Unreleased changes
+
+- Add concise progress reporting and candidate-bound published review guidance.
+- Clarify caller-boundary verification, independent checks, cleanup evidence, and retrospective analysis versus delivery.
+- Adopters should merge these additions with their existing policies and permissions; no automated team execution or delivery authorization is added.
+
 ## 0.1.0 — Unreleased
 
 Initial versioned baseline. No release date or tag is assigned yet.

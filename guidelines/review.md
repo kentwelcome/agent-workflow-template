@@ -43,3 +43,5 @@ Keep deferred findings visible with an owner and next action. Do not silently re
 After fixes, verify the affected behavior. Review the updated scope against the final candidate. Reply to review threads. Resolve only findings whose disposition has supporting evidence. Explain out-of-scope requests and leave them open for the owner to decide.
 
 State the candidate, verdict, blocking findings, verification performed or supplied, and remaining gaps in your final review. If a reviewer times out, is unavailable, or a required check is missing, report the review as incomplete or blocked. Do not report approval. For a waiver, record who authorized which exception. Do not present a waiver as a clean review. Review approval does not authorize merge, release, deployment, or publication.
+
+When a PR review is to be published, use an actual human-readable PR comment or submitted review identifying the reviewed candidate; a PR body or private report alone is not the published review. Confirm publication and retain its link. If publication is unauthorized or fails, report the gap without claiming it was posted.
