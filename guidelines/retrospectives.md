@@ -6,6 +6,8 @@
 
 Use a retrospective after meaningful delivery, a coordination failure, an incident, or repeated friction. Do not require a ceremony for every small edit. Improve the next comparable task. Do not use the retrospective as a commit summary or to grade individuals.
 
+When a project chooses milestone closeout retrospectives, distinguish accepted milestone delivery, completed retrospective analysis, and delivery of any resulting changes. On resume, reuse completed analysis and reconcile any pending review or delivery instead of repeating it. A milestone policy does not itself grant permission to commit, publish, merge, or start another run.
+
 ## Start with evidence
 
 Record the scope, intended outcome, observed outcome, and relevant evidence links. Separate facts from interpretations. Before comparing measurements, explain surprising results and reconcile conflicting measurements. If evidence is unavailable or inconclusive, say so.
