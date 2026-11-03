@@ -12,7 +12,7 @@
 
 目前的文件結構與責任邊界請見 [architecture.md](architecture.md)。
 
-目前的 template 版本記錄於 [VERSION](VERSION)，變更記錄見 [CHANGELOG.md](CHANGELOG.md)。目前的 `0.1.0` baseline 尚未建立 tag，也尚未 release。版本檔案不代表已有 release 或 tag。
+目前的 template 版本記錄於 [VERSION](VERSION)，變更記錄見 [CHANGELOG.md](CHANGELOG.md)。目前的 `0.2.0` baseline 尚未建立 tag，也尚未 release。版本檔案不代表已有 release 或 tag。
 
 ## 準則文件
 

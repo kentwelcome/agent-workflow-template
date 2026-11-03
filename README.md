@@ -12,7 +12,7 @@ The template contains documentation, with no application code or workflow engine
 
 See [architecture.md](architecture.md) for the current documentation structure and boundaries.
 
-The current template version is in [VERSION](VERSION). [CHANGELOG.md](CHANGELOG.md) records the changes. The current `0.1.0` baseline is untagged and unreleased. A version file does not mean a release or tag exists.
+The current template version is in [VERSION](VERSION). [CHANGELOG.md](CHANGELOG.md) records the changes. The current `0.2.0` baseline is untagged and unreleased. A version file does not mean a release or tag exists.
 
 ## Guideline documents
 

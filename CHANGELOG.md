@@ -2,10 +2,12 @@
 
 This file records template changes and adoption impact, not the adopting project's releases. See [template updates](guidelines/template-updates.md) for version rules and the upgrade procedure. A version entry does not mean a Git tag or GitHub Release exists.
 
-## Unreleased changes
+## 0.2.0 — Unreleased
 
 - Add concise progress reporting and candidate-bound published review guidance.
 - Clarify caller-boundary verification, independent checks, cleanup evidence, and retrospective analysis versus delivery.
+- Add an upstream contribution guide and feedback PR template. Adoption adds only a short instruction to the target `AGENTS.md`; project contribution files, source records, and version markers remain unchanged during feedback preparation.
+- Require returning this template checkout to local `main`, fetching, and fast-forwarding after an authorized PR merge, without discarding local work.
 - Adopters should merge these additions with their existing policies and permissions; no automated team execution or delivery authorization is added.
 
 ## 0.1.0 — Unreleased
