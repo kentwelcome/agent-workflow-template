@@ -4,6 +4,10 @@ This file records template changes and adoption impact, not the adopting project
 
 ## 0.2.0 — Unreleased
 
+- Add an optional `lead-development` skill that follows the selected project process, resolves bounded tracker scope, and triggers the shared learning loop. Slash-command registration remains host-specific and unverified; no launcher is installed.
+- Rename the Dev Lead team to Agent Dev Team and move its runbooks from `teams/dev-lead/` to `teams/agent-dev/`. Adopters should update links and team labels without changing role names, permissions, or existing execution state.
+- Require delegated cycles to capture meaningful evidence, consolidate retrospectives at their agreed boundary, and carry unresolved commitments forward. Preserve existing execution records; automatic learning does not authorize policy changes.
+- Behavioral acceptance for issue #2 remains open. Document checks and static review do not establish host/provider operation or agent compliance.
 - Add concise progress reporting and candidate-bound published review guidance.
 - Clarify caller-boundary verification, independent checks, cleanup evidence, and retrospective analysis versus delivery.
 - Add an upstream contribution guide and feedback PR template. Adoption adds only a short instruction to the target `AGENTS.md`; project contribution files, source records, and version markers remain unchanged during feedback preparation.
