@@ -10,7 +10,7 @@
 
 ```text
 請將［可存取的 template 位置］的 template 導入目前專案。
-閱讀它的導入指引，再問我要選擇不使用團隊、Dev Lead，還是 Spacedock。
+閱讀它的導入指引，再問我要選擇不使用團隊、Agent Dev Team，還是 Spacedock。
 ```
 
 智慧體應先讀取並保留既有指引、workflow、經驗紀錄及 README 語言，再問一次團隊選擇。你可以簡短回答：
@@ -18,7 +18,7 @@
 | 選擇 | 回覆範例 | 導入結果 |
 | --- | --- | --- |
 | 不使用團隊 | 「不使用團隊。」 | 保留共用準則、`architecture.md` 與 tracker 設定；不新增團隊文件或綁定，也不安裝、啟動團隊。 |
-| Dev Lead | 「只準備 Dev Lead。」 | 準備一位 lead、最多一位同時工作的實作 worker 及 independent review 所需的指引。 |
+| Agent Dev Team | 「只準備 Agent Dev Team。」 | 準備一位 Lead、最多一位同時工作的實作 Worker，以及由 Reviewer 進行 independent review 所需的指引。 |
 | Spacedock | 「只準備 Spacedock。」 | 準備原生 workflow 文件，檢查已安裝版本的相容性與前提，不啟動 workflow。 |
 
 選擇不使用團隊，不會默默移除專案既有的團隊；若有衝突，智慧體應提出遷移決策。選擇團隊也只授權準備，不授權安裝、啟動 worker、Git 初始化或遠端寫入。Tracker 尚未選定時，智慧體會詢問；建立遠端資源仍需另行授權。
@@ -41,17 +41,32 @@
 
 執行前，先將需求對應到 tracker 中符合內容的實際 issues；若需新建，先另外授權建立並加入所選 project。取得真正的 URL／ID，並確認目前需求與工作佇列後，才用它們規劃執行。Filter 等待決策，不必阻擋另外兩項；補上決策也不代表自動授權執行。
 
-## 3. 先請 Dev Lead 提案，再批准有限範圍
+## 3. 先請 Agent Dev Team 提案，再批准有限範圍
 
 > 請規劃［實際 issue 連結］的工作。Filter 維持 blocked。
 
-Lead 應提出一份可供 review 的有限方案。方案要列出目的、選定工作與排除範圍、實際 host／repo／tracker，以及允許的操作與檢查，並說明 independent review 與人工驗收安排。也要列出預估總成本、試跑次數、具體額度、時間與重試限制、到期時間、控制方式及停止條件。Worker、reviewer 與付費資源都要計入；能力或成本無法確認時，先報告阻礙。你不必在提示中逐項重述 [Dev Lead runbook](../teams/dev-lead/README.md) 的欄位。
+Lead 應提出一份可供 review 的有限方案。方案要列出目的、選定工作與排除範圍、實際 host／repo／tracker，以及允許的操作與檢查，並說明 independent review 與人工驗收安排。也要列出預估總成本、試跑次數、具體額度、時間與重試限制、到期時間、控制方式及停止條件。Worker、reviewer 與付費資源都要計入；能力或成本無法確認時，先報告阻礙。你不必在提示中逐項重述 [Agent Dev Team runbook](../teams/agent-dev/README.md) 的欄位。
 
 確認方案後，可以說：
 
 > 只批准［剛才呈現的方案名稱／版本］，限［實際 issue 連結］及其中列出的操作、成本與額度。
 
 這只批准眼前明確列出的方案，不涵蓋尚未解決的設定或未列出的效果。選團隊、可讀 tracker、工具可用或「做到好」都不能代替執行授權；方案變動或超出限制時，lead 必須停下相關動作，提出需要你決定的事項。
+
+### 選用：透過 lead-development 委派
+
+若專案已導入 [lead-development 入口](../guidelines/agent-teams.md#optional-lead-development-entry)，可以在一句要求中指明範圍。可攜的用法是請智慧體讀取導入後的 skill。只有在智慧體已記錄你的 host 註冊經過驗證時，才改用 `/lead-development`。
+
+| 範圍 | 你可以說 |
+| --- | --- |
+| 單一 issue | 「請讀取［導入後的 skill 路徑］，主導［實際 issue 連結］的開發。不要 commit 或 push。」 |
+| 明確的一組 issues | 「請讀取［導入後的 skill 路徑］，只主導［issue 連結 A］與［issue 連結 B］的開發。」 |
+| Milestone | 「請讀取［導入後的 skill 路徑］，主導［tracker project］中［milestone 名稱］milestone 的開發。」 |
+| 只討論 | 「請依［導入後的 skill 路徑］說明你會如何拆分［milestone 名稱］。不要開始工作，也不要修改 tracker。」 |
+
+Lead 會先確認確切範圍。單一 issue 就只處理該 issue。明確列出的一組 issues 不會自動納入範圍外的 dependencies；這些 dependencies 會以阻礙的形式保持可見。Milestone 則要讀取完整的成員清單。名稱必須完全相符或唯一相符：`S7` 絕不會選到 `S70`；有多個符合項目時，lead 會先詢問，不會猜測。只討論的要求不會啟動 worker，也不會做任何變更。
+
+使用 Agent Dev Team 時，這個入口沿用上述 runbook 與限制；使用 Spacedock 時，則改用第 6 節的原生入口程序。Lead 只沿用目前仍適用的批准；否則會在開始工作前詢問一次有限方案。每個交付動作仍須分別提出要求。每輪工作結束時，lead 依 [retrospective 準則](../guidelines/retrospectives.md)記錄 findings 與尚未完成的承諾；未經你批准，不會修改專案的治理政策。
 
 ## 4. 用短句管理團隊
 
@@ -86,7 +101,7 @@ Task Garden 要有空白標題不會建立事項的證據，快捷鍵文件也�
 
 ## 6. 改用 Spacedock 時
 
-Spacedock 使用原生 first officer、workflow、階段報告與人工 gate，不套用 Dev Lead 的持續看板循環或執行紀錄。先核對沒有重疊的 active work；需要切換時，明確決定遷移方式。Tracker 目前只作人工規劃用途，自動整合仍是未來工作。
+Spacedock 使用原生 first officer、workflow、階段報告與人工 gate，不套用 Agent Dev Team 的持續看板循環或執行紀錄。先核對沒有重疊的 active work；需要切換時，明確決定遷移方式。Tracker 目前只作人工規劃用途，自動整合仍是未來工作。
 
 | 目的 | 你可以說 |
 | --- | --- |
