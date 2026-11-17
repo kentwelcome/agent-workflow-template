@@ -24,7 +24,7 @@ The current template version is in [VERSION](VERSION). [CHANGELOG.md](CHANGELOG.
 | Issues | [Issue guidelines](guidelines/issues.md) | Features, bug reports, acceptance criteria, and blockers |
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | Improvements based on evidence and lessons for future work |
 | Learning | [Project learning](LEARNING.md) | Reusable lessons and a record of every retrospective |
-| Agent teams | [Team adoption](guidelines/agent-teams.md) | Choose no team, Dev Lead, or Spacedock; opting in prepares a team without launching it |
+| Agent teams | [Team adoption](guidelines/agent-teams.md) | Choose no team, Agent Dev Team, or Spacedock; opting in prepares a team without launching it |
 | Template updates | [Template update guidelines](guidelines/template-updates.md) | Record adoption provenance and review later changes without overwriting project customizations |
 
 ## Working principles
@@ -45,9 +45,20 @@ New to managing an agent team? Follow the [human user guide](docs/agent-team-gui
 
 Agent teams are optional. Choose no team to use the project guidelines without adding team files or setup requirements.
 
-Choose [Dev Lead](teams/dev-lead/README.md) for our lead/worker/reviewer process with GitHub Projects or Linear procedures, or [Spacedock](teams/spacedock/README.md) for native workflow preparation. These are reusable instructions, not an installed orchestration engine. Target-host operation and provider integrations remain unverified until their authorized acceptance scenarios run.
+Choose [Agent Dev Team](teams/agent-dev/README.md) for our Lead/Worker/Reviewer process with GitHub Projects or Linear procedures, or [Spacedock](teams/spacedock/README.md) for native workflow preparation. These are reusable instructions, not an installed orchestration engine. Target-host operation and provider integrations remain unverified until their authorized acceptance scenarios run.
 
 Spacedock continuous execution and automated board integration remain future work. Basic project-level tracker selection applies to either team. Follow the [adoption guide](guidelines/agent-teams.md) for prerequisites, project bindings, and verification boundaries.
+
+A project with a selected team can also opt in to the [lead-development entry](guidelines/agent-teams.md#optional-lead-development-entry). It delegates one issue, an explicit issue set, or a named milestone through the selected team's rules. The portable form asks the agent to read the adopted skill. Use `/lead-development` only where the host's registration was verified. This template installs no command. Illustrative requests:
+
+```text
+Read [adopted skill path] and lead development of [actual issue link]. Do not commit or push.
+Read [adopted skill path] and lead development of [issue link A] and [issue link B] only.
+Read [adopted skill path] and lead development of the [milestone name] milestone in [tracker project].
+Using [adopted skill path], explain how you would split [milestone name]. Do not start work or change the tracker.
+```
+
+The last request is discussion only: it starts no worker and changes nothing. Invocation does not bypass team prerequisites or grant commit, push, PR, merge, paid-run, or tracker-write permission.
 
 ## Adopt in a new project
 
@@ -60,7 +71,7 @@ Spacedock continuous execution and automated board integration remain future wor
 5. Get the maintainer's agreement on permissions and review requirements. Do not copy another project's permission to push, publish, or spend money.
 6. Create or update root `architecture.md` under the [architecture maintenance rules](guidelines/development.md#maintain-architecturemd). Link it from the project's README and `AGENTS.md`.
 7. Establish issue tracking under the [tracker setup rules](guidelines/issues.md#set-up-issue-tracking): ask which Linear project to use or whether to create a GitHub Project board. Preserve existing trackers and obtain authorization before remote creation.
-8. Choose no team, Dev Lead, or Spacedock under the [team adoption guide](guidelines/agent-teams.md). If you opt in, adapt only the selected team's files, repair relocated links, and record missing prerequisites. Otherwise, finish adoption without adding a team. Preparation does not launch teams or install tools.
+8. Choose no team, Agent Dev Team, or Spacedock under the [team adoption guide](guidelines/agent-teams.md). If you opt in, adapt only the selected team's files, repair relocated links, and record missing prerequisites. Add the lead-development entry only if the maintainer also opts in to it. Otherwise, finish adoption without adding a team. Preparation does not launch teams or install tools.
 9. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
 10. Only after full adoption verification, record the source repo, source version, and immutable full commit SHA. The source `VERSION` at that SHA must match the recorded version. Record adapted paths or sections and deliberate deviations in the target `AGENTS.md` or linked adoption notes. If a source tag is available, resolve it to its full SHA. Do not invent a tag or commit for uncommitted content. Then write the plain source version and a newline to the target root `.agent-workflow-template-version`. Do not overwrite the application's `VERSION` or package version. If verification is incomplete or the source cannot be identified, report what is pending without marking adoption complete. Follow the [template update guidelines](guidelines/template-updates.md).
 

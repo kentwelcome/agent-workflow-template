@@ -4,7 +4,7 @@ Date: 2026-10-31
 
 Research and design proposals only. This note does not adopt policy, install an orchestrator, authorize spending or delivery, or change the template's documentation-only scope.
 
-Design update: the subsequent direction is to build our own Dev Lead team and offer native Spacedock as a separate adoption option. The earlier runtime-selection recommendation below is historical, not the current proposal. See the [agent team design plan](agent-team-design-plan.md) for scope, proposed defaults, and decisions awaiting review. Spacedock continuous execution and board integration are reserved for future work.
+Design update: the subsequent direction is to build our own team, originally named Dev Lead and now Agent Dev Team, and offer native Spacedock as a separate adoption option. The earlier runtime-selection recommendation below is historical, not the current proposal. See the [agent team design plan](agent-team-design-plan.md) for scope, proposed defaults, and decisions awaiting review. Spacedock continuous execution and board integration are reserved for future work.
 
 ## Recommendation
 

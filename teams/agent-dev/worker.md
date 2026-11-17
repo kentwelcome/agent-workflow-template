@@ -1,4 +1,4 @@
-# Dev Lead implementation worker
+# Agent Dev Team: implementation worker
 
 [Lead runbook](README.md) · [Independent reviewer](reviewer.md)
 

@@ -14,7 +14,8 @@ The current structure and state boundaries are documented in [architecture.md](a
 - `AGENTS.md`: repository-specific navigation, constraints, and verified tooling facts.
 - `guidelines/`: separate, English-only planning, development, review, issue, retrospective, team-adoption, and template-update guides for agents.
 - `LEARNING.md`: English-only project lessons and a record of each retrospective.
-- `teams/`: Dev Lead and Spacedock runbooks. These are instructions, not an execution engine or verified live integration.
+- `teams/`: Agent Dev Team and Spacedock runbooks. These are instructions, not an execution engine or verified live integration.
+- `.agents/skills/`: agent skills. `lead-development` is the optional, opt-in delegation entry for adopting projects with a selected team; `refine-docs` maintains this template only and is not adopted. No host registration is configured or verified here.
 - `docs/`: human-facing guides. The agent-team guide has English and Traditional Chinese versions with equivalent examples and permission boundaries; keep the pair aligned when changing either. This does not require translations in adopting projects.
 
 The suggested work flow is request → scoped issue or plan → implementation → verification → review and finding disposition → authorized delivery → retrospective and reusable learning. These are human/agent responsibilities, not automated stages. Small changes need only a brief plan; do not create a workflow system merely to follow these guides.
@@ -28,7 +29,8 @@ Maintain template versions and adoption-impact notes under the [template update 
 ## Key Directories
 
 - `guidelines/`: English-only guidance for agents. Filenames identify the activity.
-- `teams/`: team-specific runbooks and provider procedures; adopt only the selected team.
+- `teams/`: team-specific runbooks and provider procedures; adopt only the selected team. Team names follow `Agent <Function> Team`; roles are named separately.
+- `.agents/skills/`: skill instructions; adopt `lead-development` only on explicit opt-in.
 - `research/`: design rationale and acceptance plans, not runtime configuration.
 - `docs/`: human-facing usage walkthroughs, separate from agent instructions.
 
@@ -70,7 +72,8 @@ Preserve local changes. If switching branches would overwrite work, or local `ma
 - [Retrospectives](guidelines/retrospectives.md): evidence, corrective actions, and durable learning.
 - [LEARNING.md](LEARNING.md): English-only learning records, initially empty for a new project.
 - [Architecture](architecture.md): current documentation structure, state ownership, external dependencies, and limits.
-- [Agent teams](guidelines/agent-teams.md): team selection, project binding, prerequisites, and verification boundaries.
+- [Agent teams](guidelines/agent-teams.md): team selection, naming, project binding, prerequisites, the optional lead-development entry, and verification boundaries.
+- [lead-development skill](.agents/skills/lead-development/SKILL.md): optional delegation entry; it links to the team runbook and shared policies instead of restating them.
 - [Human user guide](docs/agent-team-guide.md) and [Traditional Chinese version](docs/agent-team-guide.zh-TW.md): example-led team setup, management, review, and delivery.
 - [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md): template version and adoption-impact history.
 - [Template updates](guidelines/template-updates.md): adoption version records, source provenance, and customization-preserving upgrades.

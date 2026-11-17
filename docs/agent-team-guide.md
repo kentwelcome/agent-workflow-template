@@ -9,7 +9,7 @@ Replace the location below with an actual authorized local template checkout or 
 
 ```text
 Adapt the template at [accessible template location] to this project.
-Read its adoption guide and ask whether I want no team, Dev Lead, or Spacedock.
+Read its adoption guide and ask whether I want no team, Agent Dev Team, or Spacedock.
 ```
 
 The agent reads the project first, preserves existing instructions, and asks which option you want. Reply with one short choice:
@@ -17,7 +17,7 @@ The agent reads the project first, preserves existing instructions, and asks whi
 | Choice | Example reply | Result |
 | --- | --- | --- |
 | No team | “No team.” | Adopt the shared guidelines, architecture, and tracker setup without a team. |
-| Dev Lead | “Prepare Dev Lead only.” | Prepare one lead, one implementation worker at a time, and independent review. |
+| Agent Dev Team | “Prepare Agent Dev Team only.” | Prepare one Lead, one implementation Worker at a time, and independent review by a Reviewer. |
 | Spacedock | “Prepare Spacedock only.” | Prepare a native workflow with stages, independent validation, and human gates. |
 
 No team means no new team files, project binding, installation, or team run. It does not silently remove an existing team.
@@ -45,7 +45,7 @@ Ask the agent to match these briefs to actual issues. If issues do not exist, au
 The agent reports the actual issue links, current requirements, and queue membership. Local briefs alone do not authorize execution.
 The blocked filter does not prevent independent work. Your visibility decision alone does not authorize filter implementation.
 
-## 3. Plan Dev Lead work
+## 3. Plan Agent Dev Team work
 
 ```text
 Plan work on [actual issue links]. Leave the filter blocked.
@@ -54,13 +54,28 @@ Plan work on [actual issue links]. Leave the filter blocked.
 The agent proposes a bounded plan before execution. It shows the scope, allowed actions, checks, independent review, and human acceptance steps.
 It states the purpose, trial count, and expected total cost.
 It also states hard caps, time and retry limits, expiry, and the control procedure.
-The agent handles the operational details through the [Dev Lead runbook](../teams/dev-lead/README.md). Missing prerequisites block the affected work.
+The agent handles the operational details through the [Agent Dev Team runbook](../teams/agent-dev/README.md). Missing prerequisites block the affected work.
 
 After you read the proposal, approve only that exact plan:
 
 > Approve only plan [presented plan reference] for [actual issue links], within its stated actions, costs, and limits.
 
 This approval does not extend the plan or replace separate delivery authorization. A missing capability does not authorize installation or a live trial.
+
+### Optional: delegate through lead-development
+
+If your project adopted the [lead-development entry](../guidelines/agent-teams.md#optional-lead-development-entry), name the scope in one request. The portable form asks the agent to read the adopted skill. Use `/lead-development` instead only where the agent recorded a verified registration for your host.
+
+| Scope | Example request |
+| --- | --- |
+| One issue | “Read [adopted skill path] and lead development of [actual issue link]. Do not commit or push.” |
+| Explicit set | “Read [adopted skill path] and lead development of [issue link A] and [issue link B] only.” |
+| Milestone | “Read [adopted skill path] and lead development of the [milestone name] milestone in [tracker project].” |
+| Discussion only | “Using [adopted skill path], explain how you would split [milestone name]. Do not start work or change the tracker.” |
+
+The lead resolves the exact scope first. One issue stays one issue. A set does not pull in outside dependencies; they stay visible as blockers. For a milestone, the lead reads its full membership. The name must match exactly or uniquely: `S7` never selects `S70`, and several matches get a question, not a guess. A discussion-only request starts no worker and changes nothing.
+
+With Agent Dev Team, the entry uses the same runbook and limits as above; with Spacedock, it uses the native entry procedure in section 6. The lead reuses only approvals that already apply; otherwise it asks once for the bounded plan before work starts. Each delivery action still needs its own request. At the end of a cycle, the lead records findings and open commitments under the [retrospective guide](../guidelines/retrospectives.md). It does not change governing policy without your approval.
 
 ## 4. Manage the team
 
@@ -99,7 +114,7 @@ Issue closure needs acceptance evidence or an explicit cancellation decision and
 
 ## 6. Use Spacedock instead
 
-Choose Spacedock instead of the Dev Lead loop for the same work. Do not run both teams against the same issues.
+Choose Spacedock instead of the Agent Dev Team loop for the same work. Do not run both teams against the same issues.
 Keep the tracker for manual planning. Automated board integration and our continuous-execution wrapper remain future work.
 
 | Intent | Example prompt |
@@ -115,7 +130,7 @@ The agent uses the actual installed native entry procedure, not a universal comm
 Before operation, the agent reports required Git/state effects, costs, limits, and permissions.
 Native gate approval does not authorize commit, push, PR, or merge.
 This template supplies documents only. Actual tools, access, and permissions are required. Missing prerequisites stay explicit, not simulated.
-For details, see [team adoption](../guidelines/agent-teams.md), the [Dev Lead runbook](../teams/dev-lead/README.md), and the [Spacedock runbook](../teams/spacedock/README.md).
+For details, see [team adoption](../guidelines/agent-teams.md), the [Agent Dev Team runbook](../teams/agent-dev/README.md), and the [Spacedock runbook](../teams/spacedock/README.md).
 
 ## 7. Update the adopted template
 

@@ -1,4 +1,4 @@
-# Dev Lead independent reviewer
+# Agent Dev Team: independent reviewer
 
 [Lead runbook](README.md) · [Implementation worker](worker.md) · [Review policy](../../guidelines/review.md)
 

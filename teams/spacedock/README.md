@@ -2,7 +2,7 @@
 
 [Team selection and adoption](../../guidelines/agent-teams.md)
 
-Use native Spacedock workflow definitions, first-officer dispatch, worktrees, fresh review, feedback, and gates. This guide prepares project instructions; it does not commission or start a workflow. Spacedock owns its entity state and reports. Do not add the Dev Lead execution ledger, control fields, or scheduler.
+Use native Spacedock workflow definitions, first-officer dispatch, worktrees, fresh review, feedback, and gates. This guide prepares project instructions; it does not commission or start a workflow. Spacedock owns its entity state and reports. Do not add the Agent Dev Team execution ledger, control fields, or scheduler.
 
 **Availability:** this is a source-backed authoring and adoption runbook, not evidence of a working installation. No host, installed bundle, generated project workflow, or live scenario is certified by this template. Record the project's actual results before calling its setup validated or operational.
 

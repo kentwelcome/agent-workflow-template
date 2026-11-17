@@ -1,10 +1,10 @@
-# Dev Lead team
+# Agent Dev Team
 
 [Team selection and adoption](../../guidelines/agent-teams.md) · [Worker](worker.md) · [Reviewer](reviewer.md) · [GitHub Projects](github-projects.md) · [Linear](linear.md)
 
 ## Scope and availability
 
-This is a portable, prose-first runbook for one explicitly launched lead, at most one live implementation worker, and independent review. It defines responsibilities and handoffs, not an engine, parser, daemon, lock service, or installed command. Reading it does not start a team or authorize effects.
+This is a portable, prose-first runbook for one explicitly launched Lead, at most one live implementation Worker, and independent review by a Reviewer. It defines responsibilities and handoffs, not an engine, parser, daemon, lock service, or installed command. Reading it does not start a team or authorize effects.
 
 The lead may process successive eligible issues during an authorized session. It does not survive host shutdown automatically. Adoption must establish the actual host's delegation, waiting, cancellation, persistence, exclusive ownership, and provider capabilities. A written rule is not evidence that those capabilities work. Until separately approved scenarios exercise the selected setup, describe it as prepared instructions, not operationally verified continuous execution.
 
@@ -23,12 +23,12 @@ Only the lead writes execution status and team progress. Workers and reviewers r
 
 ## Project binding
 
-Prepare the [shared project binding](../../guidelines/agent-teams.md#project-binding) in the target project's existing instructions. Do not introduce a manifest, parser, second requirements database, or new issue numbering scheme. Record these additional Dev Lead decisions in prose:
+Prepare the [shared project binding](../../guidelines/agent-teams.md#project-binding) in the target project's existing instructions. Do not introduce a manifest, parser, second requirements database, or new issue numbering scheme. Record these additional team decisions in prose:
 
 - Selected provider, exact repository and board/project identities, queue scope and admission rule, status/field mappings, dependency representation, and deterministic priority ordering. Follow the selected [GitHub Projects](github-projects.md) or [Linear](linear.md) guide; unsupported mappings block use.
 - Actual host/tool versions and evidence for session discovery, delegation, independent review, isolated workspace access, bounded wait, stop confirmation, durable writes, and exclusive ownership. State unavailable or unexercised capabilities individually.
 - The exclusive lead and issue/workspace ownership mechanism, its acquisition/readback/release procedure, successor fencing or revocation procedure, and who can recover it. A host-enforced single controller may suffice only if its scope and guarantees are established. A board assignee, Markdown field, or elapsed lease alone does not prevent two actors from writing.
-- Exact entry and resume procedures using available host tools; how the operator identifies the current lead and worker; how to stop them; and where to confirm termination. Do not invent portable launch commands.
+- Exact entry and resume procedures using available host tools; how the operator identifies the current lead and worker; how to stop them; and where to confirm termination. Do not invent portable launch commands. If the project opted in to the [lead-development entry](../../guidelines/agent-teams.md#optional-lead-development-entry), record its adopted skill location and its verified host registration, or record that only the explicit-read request is available. That entry starts this procedure; it does not replace or relax it.
 - Authorized control actors and authenticated channel, observation procedure, polling latency, acknowledgement location, and unavailable-control behavior. Progress fields alone are not commands.
 - Existing durable execution-record location, sole lead writer, privacy/access policy, sanitized evidence storage, retention decision, and recovery procedure if a write is interrupted. References to credentials name only their approved retrieval mechanism.
 - Project verification commands and environments, review expertise/count, human-only acceptance, delivery gates, and authority required for each effect.
