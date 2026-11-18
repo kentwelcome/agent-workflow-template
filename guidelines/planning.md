@@ -57,6 +57,8 @@ Identify prerequisites before dependent work starts. Parallel work must have ind
 
 Resolve consequential uncertainty before work that depends on it. Gather available evidence first. Record the decision that remains, its owner, and the affected work. If it remains unresolved, mark dependent work as blocked. Continue only independent work under the [issue guidelines](issues.md#readiness-blockers-and-closure).
 
+Use the [ADR process](architecture-decisions.md#use-across-stages) to carry significant technical choices from research into design and implementation. Link applicable records in the plan, identify pending decision owners, and keep dependent work blocked until the required decision is made. Research findings support decisions; they are not acceptance.
+
 ## Keep the plan consistent
 
 Before implementation, compare the plan with the requirements and repository evidence:

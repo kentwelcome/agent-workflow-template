@@ -20,6 +20,7 @@ The current template version is in [VERSION](VERSION). [CHANGELOG.md](CHANGELOG.
 | --- | --- | --- |
 | Planning | [Planning guidelines](guidelines/planning.md) | Task breakdown, dependencies, requirement coverage, and verification plans |
 | Development | [Development guidelines](guidelines/development.md) | Scope, architecture, code patterns, QA, permissions, and handoff |
+| Technical decisions | [Architecture decision records](guidelines/architecture-decisions.md) | Significant choices during research, design, and implementation; rationale, approval, and decision history |
 | Review | [Review guidelines](guidelines/review.md) | Independent review, specific findings, and how to resolve them |
 | Issues | [Issue guidelines](guidelines/issues.md) | Features, bug reports, acceptance criteria, and blockers |
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | Improvements based on evidence and lessons for future work |
@@ -69,7 +70,7 @@ The last request is discussion only: it starts no worker and changes nothing. In
 
    The two README versions introduce this template only. Do not copy them into the target project or create a translated README as part of adoption. Keep the target project's existing README language. For a new README, use the project's chosen language.
 5. Get the maintainer's agreement on permissions and review requirements. Do not copy another project's permission to push, publish, or spend money.
-6. Create or update root `architecture.md` under the [architecture maintenance rules](guidelines/development.md#maintain-architecturemd). Link it from the project's README and `AGENTS.md`.
+6. Create or update root `architecture.md` under the [architecture maintenance rules](guidelines/development.md#maintain-architecturemd). Link it from the project's README and `AGENTS.md`. Adopt the [ADR guide](guidelines/architecture-decisions.md#adoption-and-document-ownership), preserve existing decision records and authority, and link the actual or intended decision-log location from `AGENTS.md`. Create records only when a qualifying decision arises; do not copy another project's decisions.
 7. Establish issue tracking under the [tracker setup rules](guidelines/issues.md#set-up-issue-tracking): ask which Linear project to use or whether to create a GitHub Project board. Preserve existing trackers and obtain authorization before remote creation.
 8. Choose no team, Agent Dev Team, or Spacedock under the [team adoption guide](guidelines/agent-teams.md). If you opt in, adapt only the selected team's files, repair relocated links, and record missing prerequisites. Add the lead-development entry only if the maintainer also opts in to it. Otherwise, finish adoption without adding a team. Preparation does not launch teams or install tools.
 9. Verify each documented command in the intended environment. Preview the Markdown. Open each local link.
