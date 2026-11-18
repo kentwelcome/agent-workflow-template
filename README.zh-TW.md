@@ -20,6 +20,7 @@
 | --- | --- | --- |
 | Planning | [Planning guidelines](guidelines/planning.md) | 任務拆解、dependencies、需求涵蓋範圍與驗證計畫 |
 | Development | [Development guidelines](guidelines/development.md) | 範圍、架構、code patterns、QA、權限與 handoff |
+| 技術決策 | [Architecture decision records](guidelines/architecture-decisions.md) | 研究、設計與實作階段的重要選擇、理由、核准依據及決策歷史 |
 | Review | [Review guidelines](guidelines/review.md) | independent review、具體 findings 與處理方式 |
 | Issues | [Issue guidelines](guidelines/issues.md) | 功能、bug reports、驗收條件與阻礙 |
 | Retrospectives | [Retrospective guidelines](guidelines/retrospectives.md) | 以證據支持改善，並整理供日後工作使用的經驗 |
@@ -69,7 +70,7 @@ Spacedock 的 continuous execution 與自動化 board 整合仍屬未來工作�
 
    兩種語言的 README 只用來介紹此 template。導入時不要將它們複製到目標專案，也不要因此新增 README 翻譯。保留目標專案既有的 README 語言；若需建立 README，使用該專案選定的語言。
 5. 與維護者確認權限邊界及 review 要求。不可沿用其他專案對 push、publish 或付費操作的授權。
-6. 依[架構維護規則](guidelines/development.md#maintain-architecturemd)，建立或更新專案根目錄的 `architecture.md`，並從專案 README 與 `AGENTS.md` 加入連結。
+6. 依[架構維護規則](guidelines/development.md#maintain-architecturemd)，建立或更新專案根目錄的 `architecture.md`，並從專案 README 與 `AGENTS.md` 加入連結。導入 [ADR 準則](guidelines/architecture-decisions.md#adoption-and-document-ownership)，保留既有決策紀錄與決策權限，並從 `AGENTS.md` 連結實際或預定的決策紀錄位置。只有出現符合條件的決策時才建立紀錄；不要複製其他專案的決策。
 7. 依[追蹤工具設定規則](guidelines/issues.md#set-up-issue-tracking)設定 issue 追蹤：詢問要使用哪個 Linear project，或是否建立 GitHub Project board。保留既有追蹤工具，建立遠端 board 前須取得授權。
 8. 依[團隊導入準則](guidelines/agent-teams.md)選擇不使用團隊、Agent Dev Team 或 Spacedock。若選用團隊，只調整選定團隊的檔案、修正搬移後的連結，並記錄缺少的前置條件；只有維護者也選用 lead-development 入口時，才加入該入口。否則不新增團隊，直接完成導入。準備階段不啟動團隊，也不安裝工具。
 9. 在預期環境驗證文件中的每項指令、預覽 Markdown，並開啟相對連結。

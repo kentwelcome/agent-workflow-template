@@ -57,6 +57,8 @@ The adoption record must contain:
 
 Preserve the target README language. Keep shared agent-facing guidelines and learning records separate. Preserve existing `LEARNING.md` entries; a new project starts with empty learning sections, not the source project's retrospective history. Maintain project-specific architecture under the [development guide](development.md#maintain-architecturemd).
 
+Follow the [ADR adoption rules](architecture-decisions.md#adoption-and-document-ownership). Preserve the target's decision log, IDs, statuses, approval evidence, and decision authority during adoption and upgrades. Merge guidance and links without importing source-project ADRs or rewriting accepted target decisions.
+
 ## Upgrade an adopted project
 
 An upgrade is a reviewed merge of upstream changes and target customizations, not a replacement copy.

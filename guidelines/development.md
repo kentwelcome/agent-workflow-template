@@ -18,11 +18,13 @@
 - Make async ownership explicit. Bound external work. Where supported, propagate cancellation. Release owned resources on success, error, and cancellation. Before consequential actions, validate potentially stale state again. Do not add retries without a defined retry policy and safe side effects.
 - Use the project's naming, formatting, and error conventions. Prefer local state and explicit dependencies to hidden mutable globals. Avoid unnecessary allocation and copying on performance-sensitive paths.
 - When changing a contract, migrate all affected callers. After migration, remove obsolete code. Add a compatibility layer only for a documented compatibility requirement.
+- Follow the [ADR process](architecture-decisions.md) for significant technical choices, including those discovered during implementation. Read applicable accepted decisions before dependent work; surface conflicts and propose replacements rather than silently departing from them. Decision acceptance is not implementation evidence or delivery permission.
 
 ### Maintain architecture.md
 
 - Create or update `architecture.md` at the project root during project creation or template adoption. Keep it as the current architecture overview, based on repository evidence, not an unimplemented design.
 - Describe the system's purpose, entry points, major components and boundaries, data flow, external dependencies, and state ownership. Link to relevant code and detailed design documents. For an empty project, state what exists and label proposed architecture and unresolved decisions separately.
+- Link applicable ADRs for decision rationale under the [document ownership rules](architecture-decisions.md#adoption-and-document-ownership). Keep accepted but unimplemented decisions distinct from the current system; do not duplicate the decision log here.
 - Preserve existing architecture documentation. Reuse its verified content or link to detailed sections from `architecture.md`; do not create competing overviews or discard project decisions.
 - The agent making an architecture-affecting change must update `architecture.md` in the same change, before declaring the work complete. This includes changes to components, interfaces, data flow, dependencies, state ownership, or deployment structure. Remove obsolete descriptions and check affected diagrams and links against the implementation.
 - Before delivery, check whether the change affects the architecture overview. If it does not, leave the file unchanged; do not add a ceremonial update. Link to `architecture.md` from the project's README and `AGENTS.md`, keeping their architecture summaries short.

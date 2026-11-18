@@ -13,6 +13,7 @@ For material changes, use a reviewer independent of the implementation. Select r
 - Check correctness, supported behavior, security/privacy boundaries, state ownership, error paths, compatibility obligations, and maintainability in the changed scope.
 - Trace effects through affected callers and contracts. For instructions, check prerequisites, permissions, stop conditions, and contradictory or duplicated rules.
 - Compare claims with actual evidence. Read passing results rather than reflexively repeating them. If evidence is missing, stale, contradictory, or does not exercise the claimed boundary, run a focused check.
+- Apply the [ADR review rules](architecture-decisions.md#review) when technical decisions are affected. Check the candidate against applicable accepted records, decision authority/evidence, and any authorized replacement; do not treat implementation or passing checks as acceptance.
 - Keep the candidate stable. Unless explicitly assigned otherwise, report findings without editing the implementation during review.
 
 ## Actionable findings

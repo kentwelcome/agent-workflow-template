@@ -8,6 +8,7 @@ This file records template changes and adoption impact, not the adopting project
 - Rename the Dev Lead team to Agent Dev Team and move its runbooks from `teams/dev-lead/` to `teams/agent-dev/`. Adopters should update links and team labels without changing role names, permissions, or existing execution state.
 - Require delegated cycles to capture meaningful evidence, consolidate retrospectives at their agreed boundary, and carry unresolved commitments forward. Preserve existing execution records; automatic learning does not authorize policy changes.
 - Behavioral acceptance for issue #2 remains open. Document checks and static review do not establish host/provider operation or agent compliance.
+- Add a shared ADR process and record format for significant technical choices during research, design, implementation, and review. Adoption preserves existing decision logs and authority; new logs start only when a qualifying decision arises. No team, generator, CI, or execution permission is added.
 
 ## 0.2.0 — Unreleased
 

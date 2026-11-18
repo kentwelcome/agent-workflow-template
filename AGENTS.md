@@ -12,7 +12,7 @@ The current structure and state boundaries are documented in [architecture.md](a
 
 - `README.md`: English onboarding, adoption instructions, and guideline index. `README.zh-TW.md` is its Traditional Chinese translation.
 - `AGENTS.md`: repository-specific navigation, constraints, and verified tooling facts.
-- `guidelines/`: separate, English-only planning, development, review, issue, retrospective, team-adoption, and template-update guides for agents.
+- `guidelines/`: separate, English-only planning, development, architecture-decision, review, issue, retrospective, team-adoption, and template-update guides for agents.
 - `LEARNING.md`: English-only project lessons and a record of each retrospective.
 - `teams/`: Agent Dev Team and Spacedock runbooks. These are instructions, not an execution engine or verified live integration.
 - `.agents/skills/`: agent skills. `lead-development` is the optional, opt-in delegation entry for adopting projects with a selected team; `refine-docs` maintains this template only and is not adopted. No host registration is configured or verified here.
@@ -67,6 +67,7 @@ Preserve local changes. If switching branches would overwrite work, or local `ma
 - [README.md](README.md) and [README.zh-TW.md](README.zh-TW.md): English and Traditional Chinese adoption steps and guide indexes.
 - [Planning](guidelines/planning.md): task breakdown, dependencies, requirement coverage, and verification plans.
 - [Development](guidelines/development.md): scope, architecture, implementation, QA, delivery, and handoff.
+- [Architecture decisions](guidelines/architecture-decisions.md): significant technical choices during research, design, and implementation, with decision evidence and preserved history.
 - [Review](guidelines/review.md): evidence-backed findings and review completion.
 - [Issues](guidelines/issues.md): actionable feature and bug reports.
 - [Retrospectives](guidelines/retrospectives.md): evidence, corrective actions, and durable learning.
