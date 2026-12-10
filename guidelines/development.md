@@ -47,12 +47,31 @@ Use the consuming project's declared runtime, package manager, lockfile, and sup
 - Keep routine CI deterministic and credential-free. Keep paid/model-backed checks opt-in and separate from routine PR gates. Before execution, obtain explicit approval of purpose, cost, and scope. Obtain applicable authorization for real service access and outward-facing effects.
 - Use realistic, authorized cases for live evaluations. Use synthetic fixtures for isolated tests, not as substitutes for missing real-world evidence. Preserve inconclusive results rather than manufacturing a difference.
 - Report each command or scenario, result, and limitation. Do not report skipped or blocked checks as passes. Treat coverage percentages and reviewer counts as project decisions, not universal defaults.
+- Match each claim to the evidence layer that can establish it. A fixture or payload check, an API readback, the rendered surface, deployed health, and a person completing the journey prove different things. Record which layer each acceptance criterion reached. When text that people read or copy is checked only at the payload level, render it on the real surface or an authorized preview before merge where one exists; otherwise record the missing evidence and keep that acceptance open.
+- Make results attributable. Run checks through the project's documented commands and supported runtime, not an ad hoc interpreter. If a check needs dependencies, confirm the installed environment matches the candidate using the project's documented procedure; a matching lockfile does not prove the installed modules match. Prefer named, narrowly selected checks, and run suites serially where contention affects timing. Allow at most one isolated rerun for a timeout-only failure, and compare a suspected pre-existing failure on the exact base revision. A later narrower pass does not make the broader run a pass.
 
 For service or agent-tool scenarios, preflight the actual caller-facing endpoint and complete inputs before authorized costly work. Check caller decisions separately from transport success when interpretation is part of the outcome. Keep independent checks independent, and preserve inconclusive results.
 
 Distinguish a completed command or trial from termination of its controller and owned resources. On success, failure, or cancellation, confirm authorized cleanup and process termination separately; report uncertain cleanup rather than claiming completion.
 
+When a change performs an external effect after a durable write, test the gap: interrupt between the write and the effect, restart twice, and exercise a definite refusal. Persist intent per item before acting, and bind each receipt to its own attempt. Before retrying an effect whose outcome is unknown, check the destination state; a late or missing receipt is not proof of failure. Never repeat a successful effect to obtain another receipt.
+
 For documentation-only changes, verify rendering, local links, examples, and factual claims. If the project maintains translations, also verify their meaning. These checks establish document quality, not agent compliance.
+
+### Live verification and rollout
+
+Prepare the live scenario and rollout steps while the change is in review, so the live window is not spent discovering missing prerequisites. Before asking for merge or deployment that a live check depends on, confirm in the execution record:
+
+- The exact candidate, configuration, and runtime that will run.
+- Every role the scenario needs, mapped to a real account and checked against the code's identity and authorization rules, including any requirement for a distinct reviewer or approver.
+- Destinations, credentials, sign-in state, and saved state the scenario relies on, and that test artifacts cannot leak into a normal publication path.
+- The call or quota budget, including idle polling and retries during the window.
+- Rollback, where it applies: test the prior release against an authorized, isolated copy of representative state written by the new release, and name automatic deployment triggers and every service they move. Record unavailable evidence and the recovery plan, and distinguish a planned rollback from a verified one. Restoring files or service status alone is not a verified rollback.
+- The observation target, stop conditions, deadline, and what happens to background work and the service at the deadline. Agree that disposition before starting.
+
+An unconfirmed item blocks the live run that depends on it, not unrelated work.
+
+During the run, treat a person's reported action as evidence. An empty read means "not visible in this read", not "not done": check receipts and known propagation delay before asking anyone to repeat an action. Separate product failures from mismatches in the verification tooling, and never weaken a failed check to obtain a pass.
 
 ## Delivery and handoff
 
@@ -63,7 +82,11 @@ Preserve unrelated work and secrets. A request to edit does not authorize other 
 
 Obtain explicit, action-specific authorization. Do not infer authorization from a passing review. When authorized to commit, use focused commits with DCO sign-off (`git commit -s`).
 
+Identify the effects the agreed delivery needs together, at the start: commit and push, PR, merge, the named deployment target, a bounded live check, rollback, and tracker updates, as applicable. Name effects that happen automatically, such as deployment on merge. Ask once for the missing ones, offering an explicit hold option, and record which are granted, withheld, or left for a later decision. Do not ask again for an effect already granted and still applicable; ask again when scope, risk, destination, or cost changes. Before each effect, follow the selected process and stop if its grant or gate is missing. Silence or an interrupted answer is not approval.
+
 Before delivery, obtain independent review for material changes under the project's review policy. Do not invent a mandatory reviewer count. Update affected contracts and docs. Remove temporary verification artifacts. Leave unresolved work visible.
+
+Keep implementation, deployment, and live acceptance as separate outcomes: merged does not mean deployed, and deployed does not mean verified. Refresh one current-state handoff at merge, deployment, and closure, and mark superseded statements rather than leaving them as current.
 
 Keep your handoff short:
 

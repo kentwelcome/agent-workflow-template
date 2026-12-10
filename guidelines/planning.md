@@ -51,6 +51,13 @@ Keep tests and documentation with the work that changes their behavior. Do not d
 
 Plan final integration separately from individual work units. Include checks across unit boundaries and the full acceptance criteria. Name the integration owner and required evidence. Unit completion alone does not establish that the combined change works.
 
+When a work unit is assigned to another agent, the assignment is where rules get applied or missed. Include these in the brief itself, not only in project instructions the worker may not reread:
+
+- Owned files and the seams between units: who owns a shared declaration, and who updates its callers.
+- The inspected contract of each external command or service the unit consumes: exit codes, error shapes, and outcomes that can follow a completed effect, such as a lost receipt. Do not let the worker infer them from a guessed fixture.
+- Facts a rewrite must preserve, such as required instructions in user-facing text or the distinction between a confirmed and an uncertain outcome.
+- Which checks the worker runs. Where one integration owner runs project-wide checks on the combined candidate, workers skip them to avoid duplicate or racing runs.
+
 ## Order work and resolve uncertainty
 
 Identify prerequisites before dependent work starts. Parallel work must have independent boundaries and clear ownership. Use the [development rules](development.md#scope-and-plan) for worker scopes, shared contracts, and the single integration owner for shared files.
@@ -58,6 +65,19 @@ Identify prerequisites before dependent work starts. Parallel work must have ind
 Resolve consequential uncertainty before work that depends on it. Gather available evidence first. Record the decision that remains, its owner, and the affected work. If it remains unresolved, mark dependent work as blocked. Continue only independent work under the [issue guidelines](issues.md#readiness-blockers-and-closure).
 
 Use the [ADR process](architecture-decisions.md#use-across-stages) to carry significant technical choices from research into design and implementation. Link applicable records in the plan, identify pending decision owners, and keep dependent work blocked until the required decision is made. Research findings support decisions; they are not acceptance.
+
+## Check the weakest prerequisite first
+
+Identify the dependency most likely to invalidate the design, and test it with the smallest permitted check before building around it. Prefer existing code, documented contracts, and retained evidence. A probe that needs private data, paid calls, or external effects still needs authorization.
+
+For external services and tools, include an operational preflight, not only a feasibility check:
+
+- Each recurring call's trigger, frequency, timeout, retry policy, and quota scope. Estimate usage on an idle day and during an outage across concurrent work, including background polling.
+- Shared dependencies. If one outage affects both an operation and the identity or permission check before it, review the combined failure and recovery path.
+- Inspected failure contracts. Pin fixtures to observed exit codes and error shapes. Label unknowns as unknown; do not base production classification on an invented error string.
+- Which environment each probe exercised. A successful staging probe does not establish production compatibility.
+
+Keep the results in the existing plan or execution record. A small calculation and one focused check usually answer the question; do not start a separate research phase.
 
 ## Keep the plan consistent
 

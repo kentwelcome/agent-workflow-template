@@ -18,6 +18,7 @@ What worked: observed practice and evidence
 What to improve: observed failure/friction, impact, and contributing cause
 Next-run actions: concrete change, owner, and when to apply it
 Prior commitments: assessment and evidence for each applicable open commitment
+Human interventions: count and cause of each prompt the owner had to give
 Verification: how to tell whether the action helped
 Open questions: missing evidence or decisions
 ```
@@ -65,6 +66,16 @@ Store reusable lessons in [LEARNING.md](../LEARNING.md). Keep approved policy in
 Remove private details. Generalize only as far as the evidence supports. Merge duplicate lessons. If their assumptions no longer hold, retire or revise them.
 
 A retrospective does not authorize policy changes or external actions. Propose substantive policy changes for approval. After approval, update the owning guide and any affected existing documentation. On the next relevant task, verify whether the adopted action helped. If the evidence disagrees, revise the action.
+
+## Review across cycles
+
+When many cycle records accumulate, for example after about ten records or before changing the process, review them together. A single retrospective cannot show that the same failure keeps returning.
+
+1. Read all records in the period, not a sample. Group findings by theme and note how many records report each. Records are not incidents; say when several describe the same one.
+2. Find failures that recurred although a rule or earlier commitment already covered them. These matter most.
+3. For each, check where the rule lived and where it was missed. A rule read only at intake is often missed at the moment it matters, such as writing a worker assignment, preparing a live run, or handling a review rejection. Prefer moving the checkpoint into that artifact over adding another rule or approval gate.
+4. Roll up open commitments with their sources. Tally recorded human interventions; if most records lack them, say that trends cannot be measured.
+5. Save the review as a dated record next to the cycle records and update `LEARNING.md` as for any retrospective. Proposed changes to governing instructions remain proposals until the owner approves them.
 
 ## Update the learning record after every run
 

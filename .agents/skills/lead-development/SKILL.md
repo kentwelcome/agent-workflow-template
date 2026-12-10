@@ -38,7 +38,7 @@ Read the lead-development skill and deliver DEV-123.
 
 ## Agree on permissions
 
-- Reuse applicable existing grants. Ask once, together, for missing material choices and bounded permissions, including tracker progress writes. An unanswered request is not approval.
+- Reuse applicable existing grants. Ask once, together, for missing material choices and bounded permissions, including tracker progress writes, and record which are granted, withheld, or left for later, as the [delivery rules](../../../guidelines/development.md#delivery-and-handoff) describe. An unanswered request is not approval. Do not ask again for a grant that still applies; before each effect, check its grant and the selected process's gates.
 - Invocation does not authorize commit, push, PR creation, merge, deployment, release, paid runs, disclosure to a new destination, tracker mutations, or policy edits.
 - Before acting, briefly state the selected process, resolved scope, delivery boundary, permissions, evidence gaps, and record location. Without a named boundary, stop at a locally reviewed candidate.
 
@@ -54,6 +54,7 @@ Read the lead-development skill and deliver DEV-123.
 ## Run, capture, and checkpoint
 
 - Execute through the selected process. Apply relevant lessons and open commitments as concrete checkpoints where they matter, not as a reading list.
+- Write worker assignments with the [brief contents](../../../guidelines/planning.md#define-complete-work-units) the planning guide lists. Where the boundary includes a live check, prepare it under [live verification and rollout](../../../guidelines/development.md#live-verification-and-rollout) while the candidate is in review, before asking for the merge or deployment it depends on.
 - Capture meaningful findings in the adopted execution record during the cycle, as the retrospective guide describes. Do not create a second ledger.
 - Checkpoint the agreement, requirement basis, open commitments, authorized effects, candidate, evidence, and next action: before dispatch, after material findings or scope and authority changes, at delivery boundaries, and before a known interruption.
 - A failed checkpoint write blocks further dispatch and dependent external effects until durable state is restored. Report it.
