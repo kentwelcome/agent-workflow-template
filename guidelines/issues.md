@@ -56,6 +56,10 @@ Keep blocked work visible. State the missing prerequisite, what you tried, who c
 
 Lead with the concrete outcome, blocker, or decision; link sanitized durable evidence and related issues or PRs rather than repeating detailed reports. Mention a human only when action is needed and their account identity is confirmed. Omit secrets, raw logs, private transcripts, and temporary local paths. If nothing relevant changed, do not post another update. Publication requires authorization.
 
+Read the current issue before writing and read the result back afterward. If the read, write, or read-back fails, record the intended update and whether a write was attempted in the execution record; at the next update, check what actually landed before retrying. Do not write blind or duplicate comments.
+
+After a live check, post the result on each affected issue: the deployed version and environment, what the person did, what actually happened, a link to the evidence, and what failed or was not exercised. Do not leave the result only in chat, a PR, or a local log.
+
 ### Closure
 
 Close an issue only in one of these cases:
@@ -63,4 +67,4 @@ Close an issue only in one of these cases:
 - You have evidence for its acceptance criteria.
 - An authorized decision explicitly cancels or supersedes it.
 
-Where available, link the implementation and verification. An associated merged PR does not automatically establish acceptance. Keep unmet criteria open. Move them to a clearly linked issue only with an explicit scope decision.
+Where available, link the implementation and verification. An associated merged PR does not automatically establish acceptance. If tracker automation marks an issue done on merge while acceptance is still open, report the discrepancy and, where authorized, restore the state the evidence supports. Keep unmet criteria open. Move them to a clearly linked issue only with an explicit scope decision.
